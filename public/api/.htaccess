@@ -1,0 +1,5 @@
+# Plot-records API. The shared library is include-only.
+<Files "_lib.php">
+  Require all denied
+</Files>
+Options -Indexes

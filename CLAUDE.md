@@ -47,7 +47,14 @@ constraint (static site, deployable to GitHub Pages).
   the owner. Direct-purchase UX only becomes relevant if IABA expands the section.
   Contact email is a placeholder (`src/config.ts`) until IABA provides the real one.
 
-## Going live (decided 2026-09-19; build in progress)
+## Admin & records (decided 2026-12-20, supersedes the Supabase/Cloudflare plan below)
+
+Site moves to Hostinger (domain `kabrastan.rip`); no Supabase, no Cloudflare. Records live
+in `data/records.json` **beside** `public_html` on the server (never in the deploy), read
+and written only through the PHP API in `public/api/`; `/#/admin` is a password login +
+click-a-plot edit form. Plot geometry stays static in the repo. Details: `docs/ADMIN.md`.
+
+## Going live (decided 2026-09-19; superseded for hosting & data, see above)
 
 Moving from the public GitHub Pages demo to a real, private-code, admin-editable site.
 Runbook: `docs/DEPLOY.md`.
@@ -101,6 +108,7 @@ anecdotes) is internal — never export it.
 
 ## Docs
 
+- `docs/ADMIN.md` — records storage, admin login/edit, backups, local API dev
 - `docs/DESIGN.md` — architecture, imagery/licensing, grid-generator UX, plot detail spec
 - `docs/ROADMAP.md` — milestones M1–M6 with acceptance criteria; check here for current phase
 - `docs/OPEN-QUESTIONS.md` — unknowns that need the owner or IABA; check before inventing facts
