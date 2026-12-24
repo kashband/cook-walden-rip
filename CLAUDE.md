@@ -53,6 +53,9 @@ Site moves to Hostinger (domain `kabrastan.rip`); no Supabase, no Cloudflare. Re
 in `data/records.json` **beside** `public_html` on the server (never in the deploy), read
 and written only through the PHP API in `public/api/`; `/#/admin` is a password login +
 click-a-plot edit form. Plot geometry stays static in the repo. Details: `docs/ADMIN.md`.
+**No names in anything committed or shipped** (2026-12-23): `data/plots.geojson` holds
+geometry + status only; the full records' reference copy is the git-ignored
+`private/records.json` (written by `scripts/import_records.py`). Supabase scaffolding removed.
 
 ## Going live (decided 2026-09-19; superseded for hosting & data, see above)
 
@@ -84,7 +87,9 @@ hash routing (`#/plot/A-12`) so plot pages work on a static host.
 
 ## Data model
 
-`data/plots.geojson` — FeatureCollection of plot polygons. Feature properties:
+`data/plots.geojson` — FeatureCollection of plot polygons. Feature properties (owner and
+person now live only in the records file, `{updated, records: {id: {status, owner?,
+person?}}}`, never in this file):
 
 ```
 id: "14-B3"         // real IABA scheme: lot number + space code
@@ -97,7 +102,7 @@ status: "buried" | "occupied" | "vacant" | "unowned" | "bohri" | "other" | "unus
                     // gray=bohri (adjacent community) · darkgray=other community
                     // (unconfirmed) · green=tree/bench/obstacle
 color: "red" | ...  // original diagram color, kept alongside status
-owner?: "MERALI, Taha"          // deed holder — published on VACANT plots only
+owner?: "LAST, First"           // deed holder — published on VACANT plots only
 person?: { name, burial? }      // deceased + ISO burial date, on occupied/buried
 photos?: string[]   // future: marker photos from survey
 ```

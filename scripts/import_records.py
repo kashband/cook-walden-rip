@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge IABA's records workbook (CW.xlsx) into data/plots.geojson.
+"""Merge IABA's records workbook (CW.xlsx) into the plot records.
 
 Re-runnable: statuses/colors are synced from data/reference/layout-spaces.json
 (the digitized diagram, incl. COLOR_OVERRIDES for post-PDF changes), spaces
@@ -12,6 +12,14 @@ plots.geojson metadata, then ownership/burial data is merged from the workbook:
 Notes columns (Deeded/AB/anecdotes) are intentionally NOT exported — internal.
 Owner names are only published on vacant plots (owner approved 2026-07-12);
 owners of used spaces stay out of the public file.
+
+Outputs (names never go into a committed or shipped file, decided 2026-12-23):
+  - data/plots.geojson   geometry + id/lot/space/status/color only (public, bundled)
+  - private/records.json the full records {updated, records: {id: {status, owner?,
+                         person?}}} — git-ignored. This is the file uploaded to the
+                         server's data/ folder (docs/ADMIN.md). Once the site is live
+                         the server copy is the source of truth; re-running this would
+                         overwrite admin edits if uploaded again.
 
 Usage: python3 scripts/import_records.py [path/to/CW.xlsx]
 """
@@ -27,18 +35,18 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 PLOTS = ROOT / "data/plots.geojson"
 LAYOUT = ROOT / "data/reference/layout-spaces.json"
+RECORDS = ROOT / "private/records.json"
 DEFAULT_XLSX = Path.home() / "Downloads/CW.xlsx"
 
-# Owner-confirmed corrections (2026-07-12) where the workbook's All/Burials
-# sheets disagree or contain typos. Keyed by workbook space ID.
-CORRECTIONS: dict[str, dict[str, str]] = {
-    "48A-1": {"owner": "SHARAFUDDIN, Ossamah", "deceased": "SHARAFUDDIN, Essam"},
-    "28C-3": {"owner": "BAHRAMI, Behzad", "deceased": "BAHRAMI, Sultan Ali"},
-    "6C-3": {"deceased": "SHAFIGHI, Zeenat"},
-    "6C-4": {"deceased": "SHAFIGHI, Mohamed"},
-    "29B-2": {"deceased": "DAWOODALY, Mohamedali"},
-    "18C-2": {"owner": "MOADDEB, Mahshid"},
-}
+# Owner-confirmed name corrections (2026-07-12) where the workbook's All/Burials
+# sheets disagree or contain typos, keyed by workbook space ID, e.g.
+#   {"48A-1": {"owner": "LAST, First", "deceased": "LAST, First"}}
+# Kept in the git-ignored private/ folder: some entries name owners of used plots,
+# which are never published.
+CORRECTIONS_FILE = ROOT / "private/import-corrections.json"
+CORRECTIONS: dict[str, dict[str, str]] = (
+    json.loads(CORRECTIONS_FILE.read_text()) if CORRECTIONS_FILE.exists() else {}
+)
 
 M_PER_DEG_LAT = 111_320
 
@@ -167,7 +175,21 @@ def main() -> None:
     no_person = [f["properties"]["id"] for f in occupied if not f["properties"].get("person")]
     fc["features"].sort(key=lambda f: (f["properties"]["lot"], f["properties"]["space"]))
 
+    records_out = {}
+    for f in fc["features"]:
+        p = f["properties"]
+        rec = {"status": p["status"]}
+        if p.get("owner"):
+            rec["owner"] = p.pop("owner")
+        if p.get("person"):
+            rec["person"] = p.pop("person")
+        records_out[p["id"]] = rec
+    RECORDS.parent.mkdir(exist_ok=True)
+    RECORDS.write_text(
+        json.dumps({"updated": None, "records": records_out}, indent=1, ensure_ascii=False) + "\n"
+    )
     PLOTS.write_text(json.dumps(fc, indent=1))
+    print(f"wrote {RECORDS.relative_to(ROOT)} (git-ignored) and {PLOTS.relative_to(ROOT)}")
     print(f"plots: {len(fc['features'])} | statuses changed: {changed or 'none'} | added: {added or 'none'}")
     print(f"merged: {merged_person} burials, {merged_owner} vacant-plot owners")
     print(f"vacant without owner: {no_owner or 'none'}")

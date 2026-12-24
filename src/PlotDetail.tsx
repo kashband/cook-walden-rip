@@ -1,6 +1,7 @@
 import { IABA_CONTACT_EMAIL } from "./config";
 import { GROUP_COPY, GROUP_FILL, GROUP_LABELS, groupOf } from "./groups";
 import type { Plot } from "./plots";
+import { usePlots } from "./PlotsContext";
 
 /** Visitor-facing explanation per status (owner-confirmed, 2026-07-07/12). */
 const STATUS_COPY: Record<string, string> = {
@@ -21,6 +22,8 @@ function formatDate(iso: string): string {
 }
 
 export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () => void }) {
+  // Without the records server we only know statuses, not who is buried or owns a plot.
+  const offline = usePlots().source === "bundled";
   const mailto =
     `mailto:${IABA_CONTACT_EMAIL}` +
     `?subject=${encodeURIComponent(`Plot inquiry: ${plot.id}`)}` +
@@ -56,6 +59,10 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
         {GROUP_LABELS[group]}
       </div>
       <p className="plot-copy">{copy}</p>
+
+      {offline && (plot.status === "buried" || plot.status === "occupied" || plot.status === "vacant") && (
+        <p className="plot-copy">Names aren&rsquo;t available right now. Please try again later.</p>
+      )}
 
       {plot.owner && (
         <div className="person">

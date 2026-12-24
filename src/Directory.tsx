@@ -6,7 +6,7 @@ function year(iso?: string) {
 
 /** Alphabetical list of everyone in the IABA records — a no-map way in. */
 export default function Directory({ onClose }: { onClose: () => void }) {
-  const { plots } = usePlots();
+  const { plots, source } = usePlots();
   const people = plots
     .filter((p) => p.person)
     .sort((a, b) => a.person!.name.localeCompare(b.person!.name));
@@ -16,7 +16,11 @@ export default function Directory({ onClose }: { onClose: () => void }) {
         &times;
       </button>
       <h2>Names</h2>
-      <div className="plot-sub">{people.length} people in the IABA records</div>
+      <div className="plot-sub">
+        {source === "bundled"
+          ? "Names aren’t available right now. Please try again later."
+          : `${people.length} people in the IABA records`}
+      </div>
       <ul className="name-list">
         {people.map((p) => (
           <li key={p.id}>
