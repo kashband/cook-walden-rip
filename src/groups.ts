@@ -28,9 +28,9 @@ export const GROUP_COPY: Record<Group, string> = {
   other: "This space is not part of the IABA section's records.",
 };
 
-/** High-contrast on aerial imagery and distinguishable with common colour-blindness. */
+/** Deep navy + light blue: the original IABA diagram's blues, deepened for contrast. */
 export const GROUP_FILL: Record<Group, string> = {
-  burial: "#1e40af",
-  reserved: "#facc15",
+  burial: "#24427e",
+  reserved: "#8db3ea",
   other: "transparent",
 };

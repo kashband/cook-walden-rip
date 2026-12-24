@@ -310,10 +310,10 @@ body {
   line-height: 1.5;
 }
 .plot-panel .person {
-  border-left: 4px solid #facc15;
+  border-left: 4px solid #8db3ea;
   padding: 0.5rem 0.8rem;
   margin: 0.8rem 0;
-  background: #fefce8;
+  background: #eef4fd;
   border-radius: 0 6px 6px 0;
 }
 .plot-panel .owner-label {
@@ -383,12 +383,12 @@ body {
   background: #fafaf9;
 }
 .lot-grid .cell.g-burial {
-  background: #1e40af;
+  background: #24427e;
   color: #fff;
   border: none;
 }
 .lot-grid .cell.g-reserved {
-  background: #facc15;
+  background: #8db3ea;
   border: none;
 }
 .lot-grid .cell.g-other {

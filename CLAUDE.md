@@ -108,8 +108,8 @@ photos?: string[]   // future: marker photos from survey
 ```
 
 Visitor view (approved by owner 2026-12-23): the public map collapses the seven statuses
-into three groups (`src/groups.ts`): **IABA burial** (has a person, or occupied) in blue,
-**Reserved by an IABA family** (vacant) in yellow, and **Not part of IABA** (everything
+into three groups (`src/groups.ts`): **IABA burial** (has a person, or occupied) in deep navy,
+**Reserved by an IABA family** (vacant) in light blue, and **Not part of IABA** (everything
 else) as a faint outline. Below z21 visitors tap a whole lot, which opens a 16-space chart
 (`#/lot/<n>`); `#/names` lists every person. Admin keeps the seven original colours.
 
