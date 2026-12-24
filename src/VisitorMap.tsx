@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -22,7 +22,8 @@ import {
   TXGIO_ATTRIBUTION,
 } from "./config";
 import { DIAGRAM_COLORS, STATUS_COLORS, STATUS_LABELS } from "./layout";
-import { PLOTS, PLOT_BY_ID, STATUS_COUNTS, type Plot } from "./plots";
+import type { Plot } from "./plots";
+import { usePlots } from "./PlotsContext";
 import PlotDetail from "./PlotDetail";
 import SearchBox from "./SearchBox";
 
@@ -45,6 +46,7 @@ function FlyToPlot({ plot }: { plot?: Plot }) {
 }
 
 function Legend() {
+  const { counts } = usePlots();
   return (
     <div className="map-legend">
       {Object.entries(STATUS_LABELS).map(([status, label]) => (
@@ -53,15 +55,34 @@ function Legend() {
             className="swatch"
             style={{ background: DIAGRAM_COLORS[STATUS_COLORS[status]] ?? "#fff" }}
           />
-          {label} ({STATUS_COUNTS[status] ?? 0})
+          {label} ({counts[status] ?? 0})
         </div>
       ))}
     </div>
   );
 }
 
-export default function VisitorMap({ selectedId }: { selectedId?: string }) {
-  const selected = selectedId ? PLOT_BY_ID.get(selectedId) : undefined;
+interface VisitorMapProps {
+  selectedId?: string;
+  /** Hash prefix a plot link goes to: "#/plot/" for visitors, "#/admin/plot/" for admins. */
+  plotHref?: string;
+  /** Hash to return to when the panel closes. */
+  homeHref?: string;
+  /** Side panel for the selected plot; defaults to the visitor detail view. */
+  renderPanel?: (plot: Plot, onClose: () => void) => ReactNode;
+}
+
+export default function VisitorMap({
+  selectedId,
+  plotHref = "#/plot/",
+  homeHref = "#/",
+  renderPanel = (plot, onClose) => <PlotDetail plot={plot} onClose={onClose} />,
+}: VisitorMapProps) {
+  const { plots, byId } = usePlots();
+  const selected = selectedId ? byId.get(selectedId) : undefined;
+  const close = () => {
+    window.location.hash = homeHref;
+  };
 
   return (
     <div className="viewer">
@@ -89,7 +110,7 @@ export default function VisitorMap({ selectedId }: { selectedId?: string }) {
             </LayersControl.Overlay>
           </LayersControl>
           <GeoJSON data={section} style={sectionStyle} />
-          {PLOTS.map((p) => {
+          {plots.map((p) => {
             const isSelected = p.id === selectedId;
             return (
               <Polygon
@@ -103,7 +124,7 @@ export default function VisitorMap({ selectedId }: { selectedId?: string }) {
                 }}
                 eventHandlers={{
                   click: () => {
-                    window.location.hash = `#/plot/${encodeURIComponent(p.id)}`;
+                    window.location.hash = `${plotHref}${encodeURIComponent(p.id)}`;
                   },
                 }}
               >
@@ -115,24 +136,15 @@ export default function VisitorMap({ selectedId }: { selectedId?: string }) {
           })}
           <FlyToPlot plot={selected} />
         </MapContainer>
-        <SearchBox />
+        <SearchBox plotHref={plotHref} />
         <Legend />
       </div>
-      {selected && (
-        <PlotDetail
-          plot={selected}
-          onClose={() => {
-            window.location.hash = "#/";
-          }}
-        />
-      )}
+      {selected && renderPanel(selected, close)}
       {selectedId && !selected && (
         <aside className="plot-panel">
           <button
             className="close"
-            onClick={() => {
-              window.location.hash = "#/";
-            }}
+            onClick={close}
             aria-label="Close plot details"
           >
             &times;

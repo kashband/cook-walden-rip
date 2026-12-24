@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { STATUS_LABELS } from "./layout";
-import { PLOTS, type Plot } from "./plots";
+import type { Plot } from "./plots";
+import { usePlots } from "./PlotsContext";
 
 interface Hit {
   plot: Plot;
@@ -9,11 +10,11 @@ interface Hit {
 }
 
 /** Substring search over deceased names, owners, and plot IDs (in that rank). */
-function findHits(query: string): Hit[] {
+function findHits(plots: Plot[], query: string): Hit[] {
   const needle = query.trim().toLowerCase();
   if (needle.length < 2) return [];
   const ranked: { rank: number; hit: Hit }[] = [];
-  for (const p of PLOTS) {
+  for (const p of plots) {
     if (p.person?.name.toLowerCase().includes(needle)) {
       ranked.push({
         rank: 0,
@@ -35,13 +36,14 @@ function findHits(query: string): Hit[] {
   return ranked.slice(0, 8).map((r) => r.hit);
 }
 
-export default function SearchBox() {
+export default function SearchBox({ plotHref = "#/plot/" }: { plotHref?: string }) {
+  const { plots } = usePlots();
   const [query, setQuery] = useState("");
-  const hits = useMemo(() => findHits(query), [query]);
+  const hits = useMemo(() => findHits(plots, query), [plots, query]);
 
   const select = (plot: Plot) => {
     setQuery("");
-    window.location.hash = `#/plot/${encodeURIComponent(plot.id)}`;
+    window.location.hash = `${plotHref}${encodeURIComponent(plot.id)}`;
   };
 
   return (
