@@ -7,8 +7,8 @@ plot polygons over aerial imagery, color-coded by status, click a plot for detai
 ## Purpose & audience
 
 A **pitch demo for IABA leadership** — a working proof of concept, not production software.
-Fake/partial data is acceptable; visual credibility matters. Zero hosting cost is a hard
-constraint (static site, deployable to GitHub Pages).
+Fake/partial data is acceptable; visual credibility matters. Hosting cost stays minimal:
+one Hostinger shared plan (static build + a few PHP files), no paid services beyond it.
 
 ## Key facts
 
@@ -52,23 +52,20 @@ constraint (static site, deployable to GitHub Pages).
 Moving from the public GitHub Pages demo to a real, private-code, admin-editable site.
 Runbook: `docs/DEPLOY.md`.
 
-- **Host:** Cloudflare Pages (free, builds a **private** repo on push, custom domain,
-  auto HTTPS). Replaces GitHub Pages (which forced the repo public). Domain: a fresh
-  one, `cookwalden.rip` (or similar).
-- **Data:** Supabase. The mutable **records** (status, owner, person, notes) move into a
-  `plots` table; the public site reads only the filtered `public_plots` VIEW (hides
-  `internal_notes`, shows `owner` only when vacant). Admins log in to edit. This retires
-  CW.xlsx as the source of truth — no spreadsheet in the pipeline. Schema + seed live in
-  `supabase/`; `scripts/export_seed.py` regenerates the seed from plots.geojson.
+- **Host (updated 2026-12-20):** Hostinger **Premium Web Hosting**, a regular PHP/HTML
+  site (not Hostinger's "Web App", which overwrites the site folder every deploy) on the
+  domain `kabrastan.rip`, registered at Hostinger. Free auto-renewed SSL. Cloudflare and
+  Supabase are both dropped; the M7 Supabase scaffolding was removed.
+- **Deploys:** `.github/workflows/deploy.yml` builds on every push to `main` and FTP-uploads
+  `dist/` (incl. `api/*.php` + `.htaccess`) into `public_html`. FTP login lives in repo
+  secrets `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD`; the FTP account is rooted at
+  `public_html`. No secrets = the workflow skips. The repo can go private.
+- **Records live on the server, not in the deploy:** `data/` beside `public_html` holds
+  `records.json`, backups and the admin password hash; deploys never write there. See
+  `docs/ADMIN.md`.
 - **Geometry stays static & public:** plot polygons aren't sensitive and never change, so
   they remain a repo file the client joins to the fetched records by `id`. Digitizing/
   placement stays a dev-only task; admins only ever edit records.
-- **Privacy boundary = the database view, not the editor.** The public `anon` key can
-  only read `public_plots`; the raw table is RLS-locked to authenticated admins. Never
-  ship the service_role key or let the site read the base table.
-- **Pending code change:** refactor the data layer from "records baked into the bundle"
-  to "fetch `public_plots` at load, merge with static geometry." Until then the app still
-  runs off the committed plots.geojson.
 
 ## Stack
 
