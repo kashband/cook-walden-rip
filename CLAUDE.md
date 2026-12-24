@@ -107,6 +107,12 @@ person?: { name, burial? }      // deceased + ISO burial date, on occupied/burie
 photos?: string[]   // future: marker photos from survey
 ```
 
+Visitor view (approved by owner 2026-12-23): the public map collapses the seven statuses
+into three groups (`src/groups.ts`): **IABA burial** (has a person, or occupied) in deep navy,
+**Reserved by an IABA family** (vacant) in light blue, and **Not part of IABA** (everything
+else) as a faint outline. Below z21 visitors tap a whole lot, which opens a 16-space chart
+(`#/lot/<n>`); `#/names` lists every person. Admin keeps the seven original colours.
+
 Privacy scope (owner-approved 2026-07-12): deceased names + burial dates are public;
 owner names are public on vacant plots only. The workbook's Notes column (Deeded/AB/
 anecdotes) is internal — never export it.

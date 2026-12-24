@@ -16,8 +16,8 @@ export default function App() {
   return (
     <div className="app">
       <header className="banner">
-        <h1>Cook-Walden &mdash; IABA Section</h1>
-        <span className="tag">Demo &middot; boundary approximate</span>
+        <h1>IABA Section</h1>
+        <span className="tag">Cook-Walden Capital Parks, Pflugerville</span>
         {import.meta.env.DEV && !isEditor && (
           <a className="editor-link" href="#/editor">
             Editor
@@ -29,7 +29,12 @@ export default function App() {
       ) : isAdmin ? (
         <AdminPage selectedId={plotId} />
       ) : (
-        <VisitorMap selectedId={plotId} />
+        <VisitorMap
+          selectedId={plotId}
+          selectedLot={route.startsWith("/lot/") ? Number(route.slice("/lot/".length)) : undefined}
+          showNames={route === "/names"}
+          lotHref="#/lot/"
+        />
       )}
     </div>
   );
