@@ -6,7 +6,8 @@
  * deploy (which replaces public_html) can never overwrite it and no browser can
  * download it directly:
  *
- *   <private>/records.json    the live plot records (seeded from records.seed.json)
+ *   <private>/records.json    the live plot records (uploaded once by hand; the
+ *                             repo's git-ignored private/records.json is the start copy)
  *   <private>/config.json     {"password_hash": "..."} — created by first-run setup
  *   <private>/backups/        a dated copy of records.json before every save
  *   <private>/changes.log     one JSON line per save: who/when/before/after
@@ -143,16 +144,15 @@ function load_config(): array
 
 // ---- Records ---------------------------------------------------------------
 
-/** Live records, seeding the private copy from records.seed.json on first use. */
+/**
+ * Live records. Names never ship with the site, so the first records.json has to
+ * be uploaded into the private folder by hand (docs/ADMIN.md).
+ */
 function load_records(): array
 {
     $path = private_dir() . '/records.json';
     if (!is_file($path)) {
-        $seed = read_json_file(__DIR__ . '/records.seed.json');
-        if ($seed === null) {
-            fail(500, 'No records file and no seed to start from.');
-        }
-        write_json_file($path, $seed);
+        fail(503, 'No records file on the server yet. Upload records.json into the data folder.');
     }
     $data = read_json_file($path);
     if ($data === null || !isset($data['records']) || !is_array($data['records'])) {

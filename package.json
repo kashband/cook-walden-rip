@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "dev:api": "CEMETERY_PRIVATE_DIR=.dev-data php -S localhost:8080 -t public"
+    "dev:api": "sh scripts/dev-api.sh"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

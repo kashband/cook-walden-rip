@@ -8,3 +8,6 @@ __pycache__/
 data/reference/CW.xlsx
 # Local PHP API storage (npm run dev:api)
 .dev-data/
+
+# Full plot records with names (reference copy; upload to the server data/ folder)
+private/

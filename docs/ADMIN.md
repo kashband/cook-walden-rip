@@ -11,9 +11,8 @@ public_html/                 <- the built site (dist/). Deploys replace this fol
   api/records.php            GET: live records (public view hides owners of non-vacant plots)
   api/auth.php               admin login / logout / first-run password setup
   api/save.php               POST: save one plot's record (admins only)
-  api/records.seed.json      starting copy of the records (only read once)
 data/                        <- beside public_html, NOT web-reachable, never touched by deploys
-  records.json               the live records (created from the seed on first request)
+  records.json               the live records (uploaded once by hand, then edited by admins)
   config.json                admin password hash
   backups/                   a dated copy of records.json before every save (newest 500 kept)
   changes.log                one line per save: time, plot, before, after, IP
@@ -21,10 +20,23 @@ data/                        <- beside public_html, NOT web-reachable, never tou
 
 - **Plot shapes** stay in `data/plots.geojson` in the repo (they never change). The map
   joins the fetched records onto them by plot `id`.
-- **If there's no server** (plain `npm run dev`, the GitHub Pages demo) the map quietly
-  uses the records baked into `data/plots.geojson`, read-only.
+- **No names ship with the site** (decided 2026-12-23). `data/plots.geojson` carries
+  only geometry and status. If the API can't be reached (plain `npm run dev`, the GitHub
+  Pages demo) the map shows colours by status and says names aren't available.
+- **Reference copy:** `private/records.json` in the repo folder is git-ignored. It's the
+  starting copy that `scripts/import_records.py` writes from CW.xlsx, together with
+  `private/import-corrections.json`. The owner keeps it; a copy is in the project files.
 - Once the site is live, **`data/records.json` on the server is the source of truth**.
-  `data/plots.geojson`'s records and `scripts/import_records.py` only matter for the seed.
+  Never re-upload the reference copy over it, or admin edits are lost.
+
+## First-time setup on Hostinger
+
+1. In File Manager, open the folder that holds `public_html` (on Hostinger
+   `domains/kabrastan.rip/`). Create a folder named `data` next to `public_html`.
+2. Upload `records.json` (the reference copy) into that `data` folder.
+3. Upload the built site (`dist/` contents, including `api/` and `api/.htaccess`) into
+   `public_html`.
+4. Right away, open `https://kabrastan.rip/#/admin` and set the password (below).
 
 ## Using it
 
@@ -48,10 +60,12 @@ over `data/records.json`.
 ## Running it locally
 
 ```
-npm run dev:api   # PHP API on :8080, storing data in .dev-data/ (git-ignored)
+npm run dev:api   # PHP API on :8080, storing data in .dev-data/ (git-ignored),
+                  # seeded on first run from private/records.json
 npm run dev       # Vite on :5173, proxies /api to :8080
 ```
-Then open `http://localhost:5173/#/admin`. Needs PHP 8 installed locally.
+Then open `http://localhost:5173/#/admin`. Needs PHP 8 installed locally, and
+`private/records.json` for names (without it the map shows statuses only).
 
 ## Security notes
 
