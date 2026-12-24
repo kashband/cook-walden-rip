@@ -816,3 +816,218 @@ body {
   border-color: #14532d;
   color: #fff;
 }
+
+/* ---- Plan drawing (default visitor view) ---- */
+.plan-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #f5f3ef;
+  overflow: hidden;
+}
+.plan {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.plan.dragging {
+  cursor: grabbing;
+}
+.plan .walkway {
+  fill: #e9e2d6;
+}
+.plan .road {
+  fill: none;
+  stroke: #c3beb4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan .road-edge {
+  fill: none;
+  stroke: #8f897d;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan .hedge {
+  fill: none;
+  stroke: #3f7d3a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan .hedge-bush {
+  fill: none;
+  stroke: #5e9a4f;
+  stroke-linecap: round;
+}
+.plan .plan-lot {
+  fill: #fff;
+  stroke: #d6d0c4;
+  stroke-width: 4;
+}
+.plan .plan-lot.dim {
+  fill: #faf9f7;
+  stroke: #e7e3dc;
+}
+.plan .plan-lot.sel {
+  stroke: #f97316;
+  stroke-width: 14;
+}
+.plan .space {
+  stroke: #fff;
+  stroke-width: 4;
+  cursor: pointer;
+}
+.plan .space.faint {
+  stroke: #ddd8cf;
+  stroke-width: 3;
+}
+.plan .space:hover {
+  stroke: #f97316;
+  stroke-width: 8;
+}
+.plan.lot-mode .space {
+  cursor: inherit;
+  pointer-events: none;
+}
+.plan .sel .space {
+  stroke: #f97316;
+  stroke-width: 14;
+}
+.plan .space-code {
+  font: 400 26px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #1c1917;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.plan .space-code.light {
+  fill: #fff;
+}
+.plan.near .space-code {
+  opacity: 0.9;
+}
+.plan .lot-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.plan .lot-hit:hover {
+  fill: rgba(249, 115, 22, 0.12);
+}
+.plan .lot-badge {
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.plan .lot-badge rect {
+  fill: #fff;
+  stroke: #14532d;
+  stroke-width: 5;
+}
+.plan .lot-badge text {
+  font: 700 56px system-ui, sans-serif;
+  fill: #14532d;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.plan .lot-badge.dim rect {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: transparent;
+}
+.plan .lot-badge.dim text {
+  fill: #78716c;
+  font-weight: 500;
+}
+.plan .lot-badge.sel rect {
+  fill: #f97316;
+  stroke: #fff;
+}
+.plan .lot-badge.sel text {
+  fill: #fff;
+}
+.plan.near .lot-badge {
+  opacity: 0.18;
+}
+.plan .landmark-label {
+  font: 700 56px system-ui, sans-serif;
+  text-anchor: middle;
+  fill: #4a463e;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 14px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.plan .landmark-label.hedge {
+  fill: #2f6b2b;
+}
+.plan-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 84px;
+  z-index: 800;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.plan-controls button {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 2px solid #14532d;
+  background: #fff;
+  color: #14532d;
+  font: 700 26px/1 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.plan-controls button.wide {
+  width: 64px;
+  font-size: 12px;
+  line-height: 1.15;
+}
+.plan-controls .compass {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.view-switch {
+  display: flex;
+  border: 2px solid #14532d;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.view-switch button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: none;
+  background: #fff;
+  color: #14532d;
+  font: 600 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+.view-switch button[aria-pressed="true"] {
+  background: #14532d;
+  color: #fff;
+}
+.swatch.lm-road {
+  background: #c3beb4;
+  border-color: #8f897d;
+}
+.swatch.lm-hedge {
+  background: #3f7d3a;
+  border-color: #2f6b2b;
+}
+
+.map-top.plan-top {
+  left: 12px;
+}
