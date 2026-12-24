@@ -113,6 +113,15 @@ into three groups (`src/groups.ts`): **IABA burial** (has a person, or occupied)
 else) as a faint outline. Below z21 visitors tap a whole lot, which opens a 16-space chart
 (`#/lot/<n>`); `#/names` lists every person. Admin keeps the seven original colours.
 
+Plan drawing (approved by owner 2026-12-23): the **default** visitor view is an upright,
+not-to-scale drawing of the official layout (`src/PlanMap.tsx`, geometry in
+`src/planLayout.ts`), with the **paved road and the hedges as orientation landmarks**.
+The road is traced from the 2019 photo into diagram pixels by
+`scripts/trace_landmarks.py` → `data/landmarks.json`; hedges are drawn along the layout
+gaps (bottom of lots 27–36, and the narrow gap between lots 01–22 and 47–58), which the
+owner still has to confirm on the ground. "Aerial photo" (the Leaflet map) is the second
+view; the choice is remembered per browser. Colours come only from `src/groups.ts`.
+
 Privacy scope (owner-approved 2026-07-12): deceased names + burial dates are public;
 owner names are public on vacant plots only. The workbook's Notes column (Deeded/AB/
 anecdotes) is internal — never export it.
