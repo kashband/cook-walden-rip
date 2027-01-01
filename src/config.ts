@@ -30,3 +30,13 @@ export const TXGIO_ATTRIBUTION = "2019 imagery: TxGIO StratMap";
  * The .example TLD makes it obviously fake in the demo.
  */
 export const IABA_CONTACT_EMAIL = "plots@iaba.example";
+
+/**
+ * How the visitor map behaves; agreed with the owner 2027-01-01.
+ * Lot numbers on the plan: "zoomed" for small plain numbers once zoomed in, or "hidden"
+ * (the details panel always gives the lot). Owner is checking if visitors know them.
+ */
+export const LOT_NUMBERS: "hidden" | "zoomed" = "zoomed";
+
+/** Whether tapping a faded (non-IABA) grave opens its details. */
+export const FADED_TAPPABLE: boolean = false;

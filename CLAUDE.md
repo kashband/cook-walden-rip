@@ -107,8 +107,14 @@ photos?: string[]   // future: marker photos from survey
 Visitor view (approved by owner 2026-12-23): the public map collapses the seven statuses
 into three groups (`src/groups.ts`): **IABA burial** (has a person, or occupied) in deep navy,
 **Reserved by an IABA family** (vacant) in light blue, and **Not part of IABA** (everything
-else) as a faint outline. Below z21 visitors tap a whole lot, which opens a 16-space chart
-(`#/lot/<n>`); `#/names` lists every person. Admin keeps the seven original colours.
+else) as a faint outline. `#/names` lists every person. Admin keeps the seven original colours.
+
+Tapping and zooming (owner feedback 2027-01-01): **one tap opens a grave's details and the
+map stays where it is** (it moves only if the grave is hidden or, on phones, under 16 px
+wide). No section-then-space step, no space codes, one clean outline; lot numbers are small
+and plain, only when zoomed in (`LOT_NUMBERS` in `src/config.ts`), and faded graves do
+nothing (`FADED_TAPPABLE`). Scroll zoom is proportional and eased (`src/smoothZoom.ts`).
+The plan's view lives outside React so moving the map never rebuilds its shapes.
 
 Plan drawing (approved by owner 2026-12-23): the **default** visitor view is an upright,
 not-to-scale drawing of the official layout (`src/PlanMap.tsx`, geometry in
