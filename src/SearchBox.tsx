@@ -50,7 +50,7 @@ export default function SearchBox({ plotHref = "#/plot/" }: { plotHref?: string 
     <div className="search-box">
       <input
         type="search"
-        placeholder="Search name or plot ID…"
+        placeholder="Search a name…"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {

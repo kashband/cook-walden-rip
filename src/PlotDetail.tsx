@@ -1,5 +1,5 @@
 import { IABA_CONTACT_EMAIL } from "./config";
-import { DIAGRAM_COLORS, STATUS_COLORS, STATUS_LABELS } from "./layout";
+import { GROUP_COPY, GROUP_FILL, GROUP_LABELS, groupOf } from "./groups";
 import type { Plot } from "./plots";
 import { usePlots } from "./PlotsContext";
 
@@ -32,38 +32,36 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
         `(lot ${plot.lot}, space ${plot.space}) in the IABA section of Cook-Walden Capital Parks.\n`,
     )}`;
 
-  const copy =
-    plot.status === "buried" && !plot.person && !offline
-      ? "A burial is present here. It is not in the IABA community's records."
-      : STATUS_COPY[plot.status] ?? "No details for this space yet.";
+  const group = groupOf(plot);
+  const copy = group === "other" ? STATUS_COPY[plot.status] ?? GROUP_COPY.other : GROUP_COPY[group];
 
   return (
     <aside className="plot-panel">
       <button className="close" onClick={onClose} aria-label="Close plot details">
         &times;
       </button>
-      <h2>Plot {plot.id}</h2>
+      <a className="back" href={`#/lot/${plot.lot}`}>
+        &lsaquo; Lot {String(plot.lot).padStart(2, "0")}
+      </a>
+      {plot.person ? (
+        <>
+          <h2>{plot.person.name}</h2>
+          {plot.person.burial && <div className="burial-date">{formatDate(plot.person.burial)}</div>}
+        </>
+      ) : (
+        <h2>Space {plot.space}</h2>
+      )}
       <div className="plot-sub">
         Lot {String(plot.lot).padStart(2, "0")} &middot; Space {plot.space}
       </div>
       <div className="status-badge">
-        <span
-          className="swatch"
-          style={{ background: DIAGRAM_COLORS[STATUS_COLORS[plot.status]] ?? "#fff" }}
-        />
-        {STATUS_LABELS[plot.status] ?? plot.status}
+        <span className={`swatch g-${group}`} style={{ background: GROUP_FILL[group] }} />
+        {GROUP_LABELS[group]}
       </div>
       <p className="plot-copy">{copy}</p>
 
       {offline && (plot.status === "buried" || plot.status === "occupied" || plot.status === "vacant") && (
         <p className="plot-copy">Names aren&rsquo;t available right now. Please try again later.</p>
-      )}
-
-      {plot.person && (
-        <div className="person">
-          <strong>{plot.person.name}</strong>
-          {plot.person.burial && <div>Buried {formatDate(plot.person.burial)}</div>}
-        </div>
       )}
 
       {plot.owner && (
@@ -75,7 +73,7 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
 
       {plot.status === "vacant" && (
         <a className="contact" href={mailto}>
-          Contact IABA about this plot
+          Contact IABA about this space
         </a>
       )}
 

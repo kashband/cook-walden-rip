@@ -80,6 +80,7 @@ export default function AdminPage({ selectedId }: { selectedId?: string }) {
         selectedId={selectedId}
         plotHref="#/admin/plot/"
         homeHref="#/admin"
+        defaultDetailed
         renderPanel={(plot, onClose) => (
           <AdminPlotForm
             key={plot.id}
