@@ -28,8 +28,16 @@ build around them (placeholder data, clearly marked) until resolved.
 - [ ] Owner OK'd deceased names + vacant-plot owner names (2026-07-12) for the demo;
       get IABA's own nod before deploying beyond localhost.
 
+## Hosting
+- [ ] Does embedding the map on iaba-austin.org still matter, or is kabrastan.rip its
+      only home? (Either works with the Hostinger setup.)
+- [ ] Contact button: switch to a `@kabrastan.rip` mailbox once the plan is bought?
+
 ## Resolved
 (move answered questions here with the answer and date)
+- 2026-12-20 — **Hosting**: Hostinger Premium Web Hosting at `kabrastan.rip`, deployed by
+  a GitHub Action over FTP; records on the server in `data/`. Supabase and Cloudflare
+  dropped. See CLAUDE.md and docs/DEPLOY.md.
 - 2026-07-05 — Stack/architecture/scope decisions locked; see CLAUDE.md.
 - 2026-07-05 — **A real layout document exists**: owner produced IABA-Layout.pdf
   (committed under data/reference/). Resolves: real numbering scheme (lot 01–62 +

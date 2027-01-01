@@ -73,22 +73,32 @@ integration"), even on a public repo. The site was created once out-of-band
 (`gh api repos/<owner>/<repo>/pages -X POST -f build_type=workflow`); after that
 the workflow deploys on every push to `main` with no special enablement flag.
 
-## ◐ M7 — Real launch: private hosting + admin-editable database (2026-09-19)
+## ✕ M7 — Supabase + Cloudflare launch (2026-09-19, superseded 2026-12-20)
 
-Team approved the demo; taking it live for real. Full runbook in `docs/DEPLOY.md`.
+Designed (Supabase `plots` table + filtered view, Cloudflare Pages hosting) and then
+dropped by the owner: one more service and account to hand off, and free Supabase
+projects pause when idle. The scaffolding (`supabase/`, `scripts/export_seed.py`) was
+removed; it is preserved on `release/0.1`.
 
-- **Cloudflare Pages** hosting off a **private** repo (replaces public GitHub Pages);
-  fresh domain `cookwalden.rip`.
-- **Supabase** as the records database: `plots` table + RLS + filtered `public_plots`
-  view (schema `supabase/schema.sql`, seed `supabase/seed.sql` from
-  `scripts/export_seed.py`). Admin logs in to edit; public reads only the safe view.
-  Retires CW.xlsx as source of truth.
-- **Code change (pending):** data layer fetches `public_plots` at load and joins it to a
-  static geometry file, instead of baking records into the bundle.
+## ◐ M8 — Live on kabrastan.rip (Hostinger) (2026-12-20)
 
-**Done when:** the site loads on `cookwalden.rip` from a private repo, an admin can log
-in and change a plot and see it update live, and no private field (internal notes, or an
-owner on a non-vacant plot) is reachable by the public key.
+Runbook: `docs/DEPLOY.md`. Admin & records: `docs/ADMIN.md`.
 
-**Backend foundation done (2026-09-19):** schema, safe view, RLS, seed generator, and the
-DEPLOY runbook committed. Remaining: client refactor + the account/domain setup (owner).
+- **Hosting:** Hostinger Premium Web Hosting, regular PHP/HTML site, domain
+  `kabrastan.rip` (registered at Hostinger), free SSL.
+- **Deploys:** GitHub Action builds and FTP-uploads `dist/` into `public_html` on every
+  push to `main`.
+- **Records:** `records.json` in a private `data/` folder beside `public_html`, edited at
+  `/#/admin` through PHP; deploys never touch it.
+
+**Done when:** `https://kabrastan.rip` serves the map over HTTPS; a merge to `main` is live
+within a few minutes; an admin edit shows immediately and survives the next deploy; the
+GitHub Pages demo is off and the repo is private.
+
+- [x] Plan rewritten for Hostinger; Supabase scaffolding removed; deploy workflow added
+- [ ] Admin panel merged (PR #2)
+- [ ] Owner: buy Premium, create the PHP/HTML site, SSL, `data/` folder, FTP account, GitHub secrets
+- [ ] First deploy, then claim the admin password immediately
+- [ ] Verify an edit survives a deploy
+- [ ] Turn off GitHub Pages; make the repo private
+- [ ] IABA's okay to publish names/dates; real contact address
