@@ -75,6 +75,7 @@ body {
   position: relative;
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
 }
 
@@ -174,31 +175,6 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-.lot-label {
-  display: inline-block;
-  transform: translate(-50%, -50%);
-  background: #fff;
-  color: #14532d;
-  font: 700 13px/1 system-ui, sans-serif;
-  padding: 4px 5px;
-  border-radius: 6px;
-  border: 2px solid #14532d;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-}
-.lot-label.dim {
-  background: rgba(255, 255, 255, 0.55);
-  border-color: transparent;
-  color: #57534e;
-  font-weight: 500;
-  cursor: default;
-}
-.lot-label.sel {
-  background: #f97316;
-  border-color: #fff;
-  color: #fff;
-}
-
 .map-legend {
   position: absolute;
   bottom: 28px;
@@ -290,14 +266,8 @@ body {
   font-size: 1.05rem;
   color: #44403c;
 }
-.plot-panel .back {
-  color: #14532d;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
-  padding: 0.25rem 0;
-}
 .plot-panel .status-badge {
+  margin-top: 0.4rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -358,47 +328,6 @@ body {
   color: #b45309;
 }
 
-.lot-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0.5rem 0;
-}
-.lot-row {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 4px;
-}
-.lot-grid .cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 64px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: #1c1917;
-  border: 1.5px dashed #d6d3d1;
-  background: #fafaf9;
-}
-.lot-grid .cell.g-burial {
-  background: #24427e;
-  color: #fff;
-  border: none;
-}
-.lot-grid .cell.g-reserved {
-  background: #8db3ea;
-  border: none;
-}
-.lot-grid .cell.g-other {
-  color: #a8a29e;
-}
-.lot-grid .cell.empty {
-  border: none;
-  background: none;
-}
-
 .name-list {
   list-style: none;
   padding: 0;
@@ -444,16 +373,12 @@ body {
     bottom: 56px;
     font-size: 0.9rem;
   }
-  .lot-label {
-    font-size: 12px;
-    padding: 3px 4px;
-  }
-  .lot-label.dim {
-    display: none;
-  }
   .zoom-hint {
     bottom: 56px;
     font-size: 0.8rem;
+  }
+  .has-panel .plot-panel {
+    max-height: 45%;
   }
 }
 
@@ -826,6 +751,9 @@ body {
   overflow: hidden;
 }
 .plan {
+  /* Out of the flow: its viewBox must never influence the layout. */
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -862,97 +790,84 @@ body {
   stroke: #5e9a4f;
   stroke-linecap: round;
 }
-.plan .plan-lot {
-  fill: #fff;
-  stroke: #d6d0c4;
-  stroke-width: 4;
-}
-.plan .plan-lot.dim {
-  fill: #faf9f7;
-  stroke: #e7e3dc;
-}
-.plan .plan-lot.sel {
-  stroke: #f97316;
-  stroke-width: 14;
-}
 .plan .space {
   stroke: #fff;
   stroke-width: 4;
-  cursor: pointer;
 }
 .plan .space.faint {
   stroke: #ddd8cf;
   stroke-width: 3;
 }
-.plan .space:hover {
-  stroke: #f97316;
-  stroke-width: 8;
+.plan .space.tap {
+  cursor: pointer;
 }
-.plan.lot-mode .space {
+@media (hover: hover) {
+  .plan:not(.dragging) .space.tap:hover {
+    stroke: #1c1917;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+.plan.dragging .space.tap {
   cursor: inherit;
+}
+/* The picked grave, drawn last so neighbours never cover its outline. Widths are in
+   screen px at every zoom; the grave itself hides the inner half of each stroke. */
+.plan .picked {
   pointer-events: none;
 }
-.plan .sel .space {
-  stroke: #f97316;
-  stroke-width: 14;
+.plan .picked rect {
+  vector-effect: non-scaling-stroke;
 }
-.plan .space-code {
-  font: 400 26px system-ui, sans-serif;
+.plan .picked .ring {
+  stroke: #1c1917;
+  stroke-width: 11px;
+  animation: picked 0.45s ease-out;
+}
+.plan .picked .gap {
+  stroke: #fff;
+  stroke-width: 5px;
+}
+@keyframes picked {
+  from {
+    stroke-width: 34px;
+    stroke-opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan .picked .ring {
+    animation: none;
+  }
+}
+.plan .space-id,
+.plan .lot-number {
+  display: none;
   text-anchor: middle;
   dominant-baseline: central;
   fill: #1c1917;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s;
 }
-.plan .space-code.light {
+.plan.near .space-id,
+.plan.near .lot-number {
+  display: inline;
+}
+.plan .space-id {
+  font: 500 18px system-ui, sans-serif;
+}
+.plan .space-id.light {
   fill: #fff;
 }
-.plan.near .space-code {
-  opacity: 0.9;
-}
-.plan .lot-hit {
-  fill: transparent;
-  cursor: pointer;
-}
-.plan .lot-hit:hover {
-  fill: rgba(249, 115, 22, 0.12);
-}
-.plan .lot-badge {
-  pointer-events: none;
-  transition: opacity 0.2s;
-}
-.plan .lot-badge rect {
-  fill: #fff;
-  stroke: #14532d;
-  stroke-width: 5;
-}
-.plan .lot-badge text {
-  font: 700 56px system-ui, sans-serif;
-  fill: #14532d;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-.plan .lot-badge.dim rect {
-  fill: rgba(255, 255, 255, 0.7);
-  stroke: transparent;
-}
-.plan .lot-badge.dim text {
-  fill: #78716c;
-  font-weight: 500;
-}
-.plan .lot-badge.sel rect {
-  fill: #f97316;
+.plan .lot-number {
+  font: 600 calc(15px * var(--u)) system-ui, sans-serif;
+  fill: #57534e;
+  paint-order: stroke;
   stroke: #fff;
+  stroke-width: calc(4px * var(--u));
 }
-.plan .lot-badge.sel text {
-  fill: #fff;
-}
-.plan.near .lot-badge {
-  opacity: 0.18;
-}
+/* Landmark names stay 13–20 px tall on screen (--u = drawing units per screen px). */
 .plan .landmark-label {
   font: 700 56px system-ui, sans-serif;
+  font-size: clamp(13px * var(--u), 56px, 20px * var(--u));
   text-anchor: middle;
   fill: #4a463e;
   paint-order: stroke;
@@ -1030,4 +945,18 @@ body {
 
 .map-top.plan-top {
   left: 12px;
+}
+
+/* With details open, leave what's left of a small screen to the map. */
+@media (max-width: 700px), (max-height: 500px) {
+  .has-panel .names-btn,
+  .has-panel .view-switch,
+  .has-panel .map-legend,
+  .has-panel .compass,
+  .has-panel .zoom-hint {
+    display: none;
+  }
+  .has-panel .plan-controls {
+    bottom: 12px;
+  }
 }

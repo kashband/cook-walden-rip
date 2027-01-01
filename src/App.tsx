@@ -31,9 +31,7 @@ export default function App() {
       ) : (
         <VisitorMap
           selectedId={plotId}
-          selectedLot={route.startsWith("/lot/") ? Number(route.slice("/lot/".length)) : undefined}
           showNames={route === "/names"}
-          lotHref="#/lot/"
         />
       )}
     </div>

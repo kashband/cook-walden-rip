@@ -132,8 +132,8 @@ visitors never see it.
   | other     | dark gray     | probably another community (unconfirmed)   |
   | unusable  | green         | tree / bench / obstacle                    |
 
-- Legend always visible (status + count); hover shows plot ID + status tooltip
-- Click/tap → flies to the plot and opens its detail panel
+- Legend always visible (status + count); plot ID + status tooltips in admin only
+- One click/tap opens the detail panel; the map stays put unless the plot is hidden
 
 ## Plot detail view
 
@@ -151,7 +151,7 @@ Sidebar panel on desktop, bottom sheet on mobile, addressable as `#/plot/14-B3`.
 
 Client-side substring search (`src/SearchBox.tsx`, top-left of the map) over deceased
 names, vacant-plot owners, and plot IDs — ranked in that order, max 8 results.
-Selecting a result (click or Enter) flies to the plot and opens its detail. Cheap
+Selecting a result (click or Enter) outlines the plot and opens its detail. Cheap
 because the whole dataset is already in memory.
 
 ## Future phases (explicitly out of POC scope)

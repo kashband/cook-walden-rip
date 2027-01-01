@@ -1,3 +1,4 @@
+import { placeLabel } from "./plots";
 import { usePlots } from "./PlotsContext";
 
 function year(iso?: string) {
@@ -27,7 +28,7 @@ export default function Directory({ onClose }: { onClose: () => void }) {
             <a href={`#/plot/${encodeURIComponent(p.id)}`}>
               <strong>{p.person!.name}</strong>
               <span>
-                Lot {p.lot}, space {p.space}
+                {placeLabel(p)}
                 {p.person!.burial && ` · ${year(p.person!.burial)}`}
               </span>
             </a>

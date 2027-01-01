@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { STATUS_LABELS } from "./layout";
-import type { Plot } from "./plots";
+import { GROUP_LABELS, groupOf } from "./groups";
+import { placeLabel, type Plot } from "./plots";
 import { usePlots } from "./PlotsContext";
 
 interface Hit {
@@ -18,17 +18,17 @@ function findHits(plots: Plot[], query: string): Hit[] {
     if (p.person?.name.toLowerCase().includes(needle)) {
       ranked.push({
         rank: 0,
-        hit: { plot: p, label: p.person.name, sub: `${p.id} · ${STATUS_LABELS[p.status]}` },
+        hit: { plot: p, label: p.person.name, sub: placeLabel(p) },
       });
     } else if (p.owner?.toLowerCase().includes(needle)) {
       ranked.push({
         rank: 1,
-        hit: { plot: p, label: p.owner, sub: `${p.id} · plot owner` },
+        hit: { plot: p, label: p.owner, sub: `${placeLabel(p)} · owner` },
       });
     } else if (p.id.toLowerCase().includes(needle)) {
       ranked.push({
         rank: 2,
-        hit: { plot: p, label: `Plot ${p.id}`, sub: STATUS_LABELS[p.status] ?? p.status },
+        hit: { plot: p, label: placeLabel(p), sub: GROUP_LABELS[groupOf(p)] },
       });
     }
   }

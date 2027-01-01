@@ -1,6 +1,6 @@
 import { IABA_CONTACT_EMAIL } from "./config";
 import { GROUP_COPY, GROUP_FILL, GROUP_LABELS, groupOf } from "./groups";
-import type { Plot } from "./plots";
+import { placeLabel, type Plot } from "./plots";
 import { usePlots } from "./PlotsContext";
 
 /** Visitor-facing explanation per status (owner-confirmed, 2026-07-07/12). */
@@ -40,20 +40,15 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
       <button className="close" onClick={onClose} aria-label="Close plot details">
         &times;
       </button>
-      <a className="back" href={`#/lot/${plot.lot}`}>
-        &lsaquo; Lot {String(plot.lot).padStart(2, "0")}
-      </a>
       {plot.person ? (
         <>
           <h2>{plot.person.name}</h2>
           {plot.person.burial && <div className="burial-date">{formatDate(plot.person.burial)}</div>}
+          <div className="plot-sub">{placeLabel(plot)}</div>
         </>
       ) : (
-        <h2>Space {plot.space}</h2>
+        <h2>{placeLabel(plot)}</h2>
       )}
-      <div className="plot-sub">
-        Lot {String(plot.lot).padStart(2, "0")} &middot; Space {plot.space}
-      </div>
       <div className="status-badge">
         <span className={`swatch g-${group}`} style={{ background: GROUP_FILL[group] }} />
         {GROUP_LABELS[group]}

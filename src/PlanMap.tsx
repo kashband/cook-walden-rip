@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { Plot } from "./plots";
 import type { Lot } from "./lots";
-import { isIabaLot, lotLabel } from "./lots";
+import { lotLabel } from "./lots";
 import {
   HEDGES,
   LANDMARK_LABELS,
@@ -14,10 +14,8 @@ import {
   smoothPath,
   type Rect,
 } from "./planLayout";
-
-/** Zoom (× whole-section width) from which single spaces are tappable and labelled. */
-export const PLAN_SPACE_ZOOM = 2.2;
-const MAX_ZOOM = 14;
+import { attachSmoothZoom } from "./smoothZoom";
+import { EASY_TAP_PX, revealPoint, safeInsets, tapReach } from "./tapping";
 
 export interface PlanCellStyle {
   fill: string;
@@ -27,191 +25,373 @@ export interface PlanCellStyle {
   dark?: boolean;
 }
 
-interface PlanMapProps {
+interface DrawingProps {
   plots: Plot[];
   lots: Lot[];
   styleFor: (p: Plot) => PlanCellStyle;
-  selectedId?: string;
-  activeLot?: number;
-  /** Plot or lot to bring into view when it changes. */
-  focus?: { plot?: Plot; lot?: Lot };
-  /** When set, lots are tapped as a whole until the visitor zooms in. */
-  onLot?: (lot: number) => void;
-  onPlot: (id: string) => void;
-  /** Reports whether taps currently pick lots (true) or single spaces. */
-  onLotModeChange?: (lotMode: boolean) => void;
-  titleFor: (p: Plot) => string;
+  canTap: (p: Plot) => boolean;
+  /** Small plain lot numbers once zoomed in. */
+  lotNumbers: boolean;
+  /** Full space ids (10-B2) on the graves once zoomed in; admin only. */
+  spaceIds: boolean;
 }
 
+interface PlanMapProps extends DrawingProps {
+  selected?: Plot;
+  onPlot: (id: string) => void;
+}
+
+/** Width of a grave in drawing units; scales below are screen px per drawing unit. */
+const GRAVE_W = [...SPACE_RECTS.values()][0].w;
+/** Closest zoom: a grave about 72 px wide, so its surroundings always stay in view. */
+const MAX_SCALE = 72 / GRAVE_W;
+/** A picked grave is shown at least this wide; only phones start out below it. */
+const MIN_PICKED_PX = 16;
+/** Lot numbers / space ids appear from this grave width. */
+const LABELS_PX = 44;
+const ROAD_W = 150;
+/** First view on a tall phone: the west block, where most IABA spaces are. */
+const PHONE_START: Rect = { x: 300, y: 500, w: 2400, h: 1850 };
+
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-/** The section as a clean, upright drawing of the IABA layout, with pan and zoom. */
-export default function PlanMap({
+/** Everything that doesn't change while panning, zooming or picking a grave. */
+const PlanDrawing = memo(function PlanDrawing({
   plots,
   lots,
   styleFor,
-  selectedId,
-  activeLot,
-  focus,
-  onLot,
-  onPlot,
-  onLotModeChange,
-  titleFor,
-}: PlanMapProps) {
+  canTap,
+  lotNumbers,
+  spaceIds,
+}: DrawingProps) {
+  return (
+    <>
+      {WALKWAYS.map((r, i) => (
+        <rect key={i} className="walkway" x={r.x} y={r.y} width={r.w} height={r.h} rx={20} />
+      ))}
+      {ROADS.map((r, i) => (
+        <path key={`e${i}`} className="road-edge" d={smoothPath(r)} strokeWidth={ROAD_W * 1.15} />
+      ))}
+      {ROADS.map((r, i) => (
+        <path key={`r${i}`} className="road" d={smoothPath(r)} strokeWidth={ROAD_W} />
+      ))}
+      {HEDGES.map((h, i) => {
+        const d = `M${h.map((p) => p.join(",")).join("L")}`;
+        return (
+          <g key={i}>
+            <path className="hedge" d={d} strokeWidth={ROAD_W * 0.55} />
+            <path className="hedge-bush" d={d} strokeWidth={ROAD_W * 0.4} strokeDasharray={`0 ${ROAD_W * 0.6}`} />
+          </g>
+        );
+      })}
+
+      {plots.map((p) => {
+        const r = SPACE_RECTS.get(p.id);
+        if (!r) return null;
+        const s = styleFor(p);
+        return (
+          <rect
+            key={p.id}
+            className={`space${s.faint ? " faint" : ""}${canTap(p) ? " tap" : ""}`}
+            x={r.x + 4}
+            y={r.y + 4}
+            width={r.w - 8}
+            height={r.h - 8}
+            rx={8}
+            fill={s.faint ? "#fff" : s.fill}
+          />
+        );
+      })}
+
+      {spaceIds &&
+        plots.map((p) => {
+          const r = SPACE_RECTS.get(p.id);
+          return (
+            r && (
+              <text
+                key={p.id}
+                className={`space-id${styleFor(p).dark ? " light" : ""}`}
+                x={r.x + r.w / 2}
+                y={r.y + r.h / 2}
+              >
+                {p.id}
+              </text>
+            )
+          );
+        })}
+      {lotNumbers &&
+        lots.map((l) => {
+          const r = LOT_RECTS.get(l.lot);
+          return (
+            r && (
+              <text key={l.lot} className="lot-number" x={r.x + r.w / 2} y={r.y + r.h / 2}>
+                {lotLabel(l.lot)}
+              </text>
+            )
+          );
+        })}
+      {LANDMARK_LABELS.map(([x, y, rot, text, kind], i) => (
+        <text key={i} className={`landmark-label ${kind}`} x={x} y={y} transform={`rotate(${rot} ${x} ${y})`}>
+          {text}
+        </text>
+      ))}
+    </>
+  );
+});
+
+/** What's on screen: the drawing point at the top-left corner, and px per drawing unit. */
+interface View {
+  x: number;
+  y: number;
+  s: number;
+}
+
+/**
+ * The section as a clean, upright drawing of the IABA layout, with pan and zoom.
+ * The view lives outside React: moving the map only changes the svg's viewBox, so the
+ * ~700 shapes aren't rebuilt on every frame.
+ */
+export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) {
+  const { plots, styleFor, canTap } = drawing;
   const svgRef = useRef<SVGSVGElement>(null);
-  const [vb, setVb] = useState<Rect>(PLAN_BOUNDS);
-  const vbRef = useRef(vb);
-  vbRef.current = vb;
+  const view = useRef<View>({ x: 0, y: 0, s: 1 });
+  const size = useRef({ w: 1, h: 1, winW: 0, winH: 0 });
+  /** True until the visitor moves the map, so rotating a phone can re-frame it. */
+  const untouched = useRef(true);
   const anim = useRef(0);
+  const wheel = useRef<ReturnType<typeof attachSmoothZoom>>(undefined);
 
-  const zoom = PLAN_BOUNDS.w / vb.w;
-  const lotMode = onLot !== undefined && zoom < PLAN_SPACE_ZOOM;
-  useEffect(() => onLotModeChange?.(lotMode), [lotMode, onLotModeChange]);
+  const show = useCallback((v: View) => {
+    view.current = v;
+    const svg = svgRef.current!, { w, h } = size.current;
+    svg.setAttribute("viewBox", `${v.x} ${v.y} ${w / v.s} ${h / v.s}`);
+    svg.style.setProperty("--u", String(1 / v.s)); // drawing units per screen px
+    svg.classList.toggle("near", v.s * GRAVE_W >= LABELS_PX);
+  }, []);
 
-  /** Fit `r` (plus padding) into the visible area; viewBox keeps the svg's aspect. */
-  const fit = useCallback((r: Rect, animate = true) => {
-    const svg = svgRef.current;
-    const aspect = svg && svg.clientWidth ? svg.clientHeight / svg.clientWidth : 0.5;
-    let w = Math.max(r.w, r.h / aspect);
-    w = Math.min(PLAN_BOUNDS.w * 1.3, Math.max(PLAN_BOUNDS.w / MAX_ZOOM, w));
-    const h = w * aspect;
-    const target = { x: r.x + r.w / 2 - w / 2, y: r.y + r.h / 2 - h / 2, w, h };
+  const wholeScale = () => Math.min(size.current.w / PLAN_BOUNDS.w, size.current.h / PLAN_BOUNDS.h);
+  const scaleRange = (): [number, number] => {
+    const s = view.current.s;
+    return [Math.min(wholeScale(), s), Math.max(MAX_SCALE, s)];
+  };
+
+  /**
+   * Keep the section from being dragged or zoomed off the screen. A view that is already
+   * outside the limits is never yanked back: it drifts in while zooming, and stays when panning.
+   */
+  const keepInside = (v: View, pull: number): View => {
+    const { w, h } = size.current, old = view.current;
+    // Zooming all the way out re-centres the section; dragging always has some slack.
+    const slack = 0.12 * (pull === 1 ? 1 : clamp((v.s / wholeScale() - 1) * 1.5, 0.05, 1));
+    const axis = (pos: number, len: number, oldPos: number, oldLen: number, b0: number, bLen: number) => {
+      const mid = b0 + bLen / 2;
+      const room = Math.max(0, (bLen - len) / 2) + len * slack;
+      const before = Math.abs(oldPos + oldLen / 2 - mid);
+      const max = Math.max(room, room + (before - room) * pull);
+      return mid + clamp(pos + len / 2 - mid, -max, max) - len / 2;
+    };
+    return {
+      s: v.s,
+      x: axis(v.x, w / v.s, old.x, w / old.s, PLAN_BOUNDS.x, PLAN_BOUNDS.w),
+      y: axis(v.y, h / v.s, old.y, h / old.s, PLAN_BOUNDS.y, PLAN_BOUNDS.h),
+    };
+  };
+
+  /** Scale to `s` keeping the drawing point under screen point (px, py) fixed. */
+  const zoomAt = (s: number, px: number, py: number) => {
+    const v = view.current;
+    show(keepInside({ s, x: v.x + px / v.s - px / s, y: v.y + py / v.s - py / s }, 0.85));
+  };
+
+  const stopMotion = () => {
     cancelAnimationFrame(anim.current);
-    if (!animate || reduceMotion()) return setVb(target);
-    const from = vbRef.current, t0 = performance.now();
+    wheel.current?.stop();
+  };
+
+  /** Ease until drawing point (x, y) sits at screen point (toX, toY) at scale `s`. */
+  const glide = (x: number, y: number, toX: number, toY: number, s: number, animate = true) => {
+    stopMotion();
+    const v0 = view.current, x0 = (x - v0.x) * v0.s, y0 = (y - v0.y) * v0.s;
+    const at = (e: number) => {
+      const k = v0.s * (s / v0.s) ** e;
+      show({ s: k, x: x - (x0 + (toX - x0) * e) / k, y: y - (y0 + (toY - y0) * e) / k });
+    };
+    if (!animate || reduceMotion()) return at(1);
+    const t0 = performance.now();
     const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / 450), e = 1 - (1 - k) ** 3;
-      setVb({
-        x: from.x + (target.x - from.x) * e,
-        y: from.y + (target.y - from.y) * e,
-        w: from.w + (target.w - from.w) * e,
-        h: from.h + (target.h - from.h) * e,
-      });
+      const k = clamp((t - t0) / 380, 0, 1);
+      at(k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
       if (k < 1) anim.current = requestAnimationFrame(step);
     };
     anim.current = requestAnimationFrame(step);
-  }, []);
-
-  // First view: the whole section; on a tall phone screen, the west block, where most
-  // IABA spaces are, at a size where the lot numbers can be read.
-  useLayoutEffect(() => {
-    const svg = svgRef.current!;
-    const tall = svg.clientHeight > svg.clientWidth * 0.9;
-    fit(tall ? { x: 300, y: 500, w: 2400, h: 1850 } : PLAN_BOUNDS, false);
-  }, [fit]);
-
-  useEffect(() => {
-    const onResize = () => {
-      const svg = svgRef.current;
-      if (!svg?.clientWidth) return;
-      const v = vbRef.current;
-      setVb({ ...v, h: (v.w * svg.clientHeight) / svg.clientWidth });
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  useEffect(() => {
-    const id = focus?.plot?.id;
-    const r = id ? SPACE_RECTS.get(id) : undefined;
-    if (r) {
-      const pad = 330;
-      fit({ x: r.x - pad, y: r.y - pad / 2, w: r.w + pad * 2, h: r.h + pad });
-      return;
-    }
-    const lr = focus?.lot ? LOT_RECTS.get(focus.lot.lot) : undefined;
-    if (lr) fit({ x: lr.x - 450, y: lr.y - 300, w: lr.w + 900, h: lr.h + 600 });
-  }, [focus?.plot?.id, focus?.lot?.lot, fit]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const zoomBy = useCallback((f: number, cx?: number, cy?: number) => {
-    cancelAnimationFrame(anim.current);
-    const v = vbRef.current;
-    const w = Math.min(PLAN_BOUNDS.w * 1.3, Math.max(PLAN_BOUNDS.w / MAX_ZOOM, v.w / f));
-    const k = w / v.w;
-    const px = cx ?? v.x + v.w / 2, py = cy ?? v.y + v.h / 2;
-    setVb({ x: px - (px - v.x) * k, y: py - (py - v.y) * k, w, h: v.h * k });
-  }, []);
-
-  /** Screen point → drawing units. */
-  const toPlan = (clientX: number, clientY: number) => {
-    const svg = svgRef.current!, b = svg.getBoundingClientRect(), v = vbRef.current;
-    const u = Math.max(v.w / b.width, v.h / b.height);
-    return [v.x + v.w / 2 + (clientX - b.left - b.width / 2) * u, v.y + v.h / 2 + (clientY - b.top - b.height / 2) * u];
   };
 
-  // Wheel zoom needs a non-passive listener to stop the page from scrolling.
-  useEffect(() => {
-    const svg = svgRef.current!;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const [x, y] = toPlan(e.clientX, e.clientY);
-      zoomBy(e.deltaY < 0 ? 1.25 : 0.8, x, y);
-    };
-    svg.addEventListener("wheel", onWheel, { passive: false });
-    return () => svg.removeEventListener("wheel", onWheel);
-  }, [zoomBy]);
+  const frame = (r: Rect, animate: boolean) => {
+    const { w, h } = size.current;
+    glide(r.x + r.w / 2, r.y + r.h / 2, w / 2, h / 2, Math.min(w / r.w, h / r.h), animate);
+  };
+  const frameStart = () =>
+    frame(size.current.h > size.current.w * 0.9 ? PHONE_START : PLAN_BOUNDS, false);
 
-  // Drag to pan, two fingers to pinch. A drag must not count as a tap.
-  const pointers = useRef(new Map<number, [number, number]>());
-  const drag = useRef<{ x: number; y: number; vb: Rect; moved: boolean; pinch?: number }>(undefined);
-  const onPointerDown = (e: React.PointerEvent) => {
-    cancelAnimationFrame(anim.current);
-    pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
-    const pts = [...pointers.current.values()];
-    drag.current = {
-      x: e.clientX,
-      y: e.clientY,
-      vb: vbRef.current,
-      moved: drag.current?.moved ?? false,
-      pinch: pts.length === 2 ? Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) : undefined,
+  /** Adopt the svg's current size. The details panel must not shift the map, so the top-left stays put. */
+  const syncSize = () => {
+    const svg = svgRef.current!, old = size.current;
+    const now = { w: svg.clientWidth, h: svg.clientHeight, winW: window.innerWidth, winH: window.innerHeight };
+    if (!now.w || !now.h || (now.w === old.w && now.h === old.h)) return;
+    size.current = now;
+    const v = view.current;
+    if (now.winW === old.winW && now.winH === old.winH) show(v);
+    else if (untouched.current) frameStart();
+    else {
+      show({ ...v, x: v.x + (old.w - now.w) / 2 / v.s, y: v.y + (old.h - now.h) / 2 / v.s });
+      reveal(false);
+    }
+  };
+
+  useLayoutEffect(() => {
+    syncSize(); // first size: frames the start view
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(svgRef.current!);
+    return () => ro.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const firstPick = useRef(true);
+  const selectedId = selected?.id;
+  const selectedRef = useRef(selectedId);
+  selectedRef.current = selectedId;
+
+  /** Bring the picked grave into view, moving no more than needed. */
+  function reveal(animate: boolean) {
+    const r = SPACE_RECTS.get(selectedRef.current ?? "");
+    if (!r) return;
+    const v = view.current, { w, h } = size.current;
+    const x = r.x + r.w / 2, y = r.y + r.h / 2;
+    const px = (x - v.x) * v.s, py = (y - v.y) * v.s;
+    const s = Math.max(v.s, MIN_PICKED_PX / GRAVE_W);
+    const [toX, toY] = revealPoint(px, py, w, h, safeInsets(svgRef.current!.closest(".map-wrap")));
+    if (s !== v.s || toX !== px || toY !== py) glide(x, y, toX, toY, s, animate);
+  }
+
+  useLayoutEffect(() => {
+    const animate = !firstPick.current;
+    firstPick.current = false;
+    if (!selectedId) return;
+    syncSize(); // the panel has just opened
+    untouched.current = false;
+    reveal(animate);
+  }, [selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const local = (clientX: number, clientY: number): [number, number] => {
+    const b = svgRef.current!.getBoundingClientRect();
+    return [clientX - b.left, clientY - b.top];
+  };
+
+  useEffect(() => {
+    wheel.current = attachSmoothZoom(svgRef.current!, {
+      level: () => Math.log(view.current.s),
+      range: () => scaleRange().map(Math.log) as [number, number],
+      apply: (level, x, y) => zoomAt(Math.exp(level), ...local(x, y)),
+      onStart: () => {
+        cancelAnimationFrame(anim.current);
+        untouched.current = false;
+      },
+    });
+    return () => {
+      wheel.current?.detach();
+      cancelAnimationFrame(anim.current);
     };
-    if (pts.length === 1) drag.current.moved = false;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** +/− buttons: zoom around the picked grave if it's on screen, else the middle. */
+  const zoomBy = (f: number) => {
+    untouched.current = false;
+    const v = view.current, { w, h } = size.current, [lo, hi] = scaleRange();
+    const r = selectedId ? SPACE_RECTS.get(selectedId) : undefined;
+    let px = w / 2, py = h / 2;
+    if (r) {
+      const x = (r.x + r.w / 2 - v.x) * v.s, y = (r.y + r.h / 2 - v.y) * v.s;
+      if (x > 0 && y > 0 && x < w && y < h) [px, py] = [x, y];
+    }
+    glide(v.x + px / v.s, v.y + py / v.s, px, py, clamp(v.s * f, lo, hi));
+  };
+
+  /** The grave a tap means: the one under it, or the nearest one within reach. */
+  const pick = (clientX: number, clientY: number, pointerType: string): string | undefined => {
+    const v = view.current, [px, py] = local(clientX, clientY);
+    const x = v.x + px / v.s, y = v.y + py / v.s;
+    let best: string | undefined, bestD = tapReach(pointerType) / v.s;
+    for (const p of plots) {
+      const r = SPACE_RECTS.get(p.id);
+      if (!r) continue;
+      const d = Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h));
+      if (canTap(p)) {
+        if (d < bestD) [best, bestD] = [p.id, d];
+      } else if (d === 0 && GRAVE_W * v.s >= EASY_TAP_PX) {
+        return undefined; // clearly aimed at a faded grave
+      }
+    }
+    return best;
+  };
+
+  // One finger (or the mouse) drags, two fingers pinch. A drag never counts as a tap.
+  const pointers = useRef(new Map<number, [number, number]>());
+  const gesture = useRef({ moved: false, x: 0, y: 0, dist: 0, downX: 0, downY: 0 });
+  /** Middle of the fingers and how far apart they are. */
+  const measure = () => {
+    const pts = [...pointers.current.values()].slice(0, 2), [a, b = a] = pts;
+    return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, dist: Math.hypot(a[0] - b[0], a[1] - b[1]) };
+  };
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    stopMotion();
+    pointers.current.set(e.pointerId, local(e.clientX, e.clientY));
+    const first = pointers.current.size === 1;
+    const m = measure();
+    gesture.current = first
+      ? { ...m, moved: false, downX: m.x, downY: m.y }
+      : { ...gesture.current, ...m, moved: true };
   };
   const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d || !pointers.current.has(e.pointerId)) return;
-    pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
-    const pts = [...pointers.current.values()];
-    const svg = svgRef.current!;
-    if (pts.length === 2 && d.pinch) {
-      const dist = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
-      const f = dist / d.pinch;
-      const w = Math.min(PLAN_BOUNDS.w * 1.3, Math.max(PLAN_BOUNDS.w / MAX_ZOOM, d.vb.w / f));
-      const k = w / d.vb.w;
-      setVb({ x: d.vb.x + (d.vb.w - w) / 2, y: d.vb.y + (d.vb.h - d.vb.h * k) / 2, w, h: d.vb.h * k });
-      d.moved = true;
-      return;
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, local(e.clientX, e.clientY));
+    const g = gesture.current, m = measure(), svg = svgRef.current!;
+    if (!g.moved) {
+      if (Math.hypot(m.x - g.downX, m.y - g.downY) < (e.pointerType === "mouse" ? 5 : 10)) return;
+      g.moved = true;
+      // Start from here, so passing the threshold doesn't make the map hop.
+      g.x = m.x;
+      g.y = m.y;
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add("dragging");
     }
-    const dx = e.clientX - d.x, dy = e.clientY - d.y;
-    if (!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
-    d.moved = true;
-    svg.classList.add("dragging");
-    const u = Math.max(d.vb.w / svg.clientWidth, d.vb.h / svg.clientHeight);
-    setVb({ ...d.vb, x: d.vb.x - dx * u, y: d.vb.y - dy * u });
+    untouched.current = false;
+    const v = view.current;
+    const s = g.dist > 0 && m.dist > 0 ? clamp((v.s * m.dist) / g.dist, ...scaleRange()) : v.s;
+    show(keepInside({ s, x: v.x + g.x / v.s - m.x / s, y: v.y + g.y / v.s - m.y / s }, s === v.s ? 1 : 0.85));
+    Object.assign(g, m);
   };
   const onPointerEnd = (e: React.PointerEvent) => {
-    pointers.current.delete(e.pointerId);
-    svgRef.current?.classList.remove("dragging");
-    if (pointers.current.size === 1 && drag.current) {
-      // Lifting one finger of a pinch: continue as a pan from here.
-      const [p] = [...pointers.current.values()];
-      drag.current = { x: p[0], y: p[1], vb: vbRef.current, moved: true };
+    if (!pointers.current.delete(e.pointerId)) return;
+    if (pointers.current.size) {
+      Object.assign(gesture.current, measure()); // lifted one finger of a pinch: keep panning
+      return;
     }
-  };
-  const tap = (fn: () => void) => () => {
-    if (!drag.current?.moved) fn();
+    svgRef.current?.classList.remove("dragging");
+    if (gesture.current.moved || e.type !== "pointerup") return;
+    const id = pick(e.clientX, e.clientY, e.pointerType);
+    if (id) onPlot(id);
   };
 
-  const near = zoom >= PLAN_SPACE_ZOOM * 1.2;
-  const roadW = 150;
+  const sel = selectedId ? SPACE_RECTS.get(selectedId) : undefined;
+  const selStyle = selected && styleFor(selected);
 
   return (
     <div className="plan-wrap">
       <svg
         ref={svgRef}
-        className={`plan${near ? " near" : ""}${lotMode ? " lot-mode" : ""}`}
-        viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
-        preserveAspectRatio="xMidYMid meet"
+        className="plan"
+        preserveAspectRatio="xMinYMin meet"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
@@ -219,124 +399,33 @@ export default function PlanMap({
         role="img"
         aria-label="Plan drawing of the IABA section"
       >
-        <g className="plan-ground">
-          {WALKWAYS.map((r, i) => (
-            <rect key={i} className="walkway" x={r.x} y={r.y} width={r.w} height={r.h} rx={20} />
-          ))}
-          {ROADS.map((r, i) => (
-            <path key={`e${i}`} className="road-edge" d={smoothPath(r)} strokeWidth={roadW * 1.15} />
-          ))}
-          {ROADS.map((r, i) => (
-            <path key={`r${i}`} className="road" d={smoothPath(r)} strokeWidth={roadW} />
-          ))}
-          {HEDGES.map((h, i) => {
-            const d = `M${h.map((p) => p.join(",")).join("L")}`;
-            return (
-              <g key={i}>
-                <path className="hedge" d={d} strokeWidth={roadW * 0.55} />
-                <path className="hedge-bush" d={d} strokeWidth={roadW * 0.4} strokeDasharray={`0 ${roadW * 0.6}`} />
-              </g>
-            );
-          })}
-        </g>
-
-        {lots.map((l) => {
-          const r = LOT_RECTS.get(l.lot);
-          if (!r) return null;
-          const iaba = isIabaLot(l);
-          return (
-            <rect
-              key={l.lot}
-              className={`plan-lot${iaba ? "" : " dim"}${l.lot === activeLot ? " sel" : ""}`}
-              x={r.x - 10}
-              y={r.y - 10}
-              width={r.w + 20}
-              height={r.h + 20}
-              rx={16}
-              onClick={lotMode && iaba ? tap(() => onLot!(l.lot)) : undefined}
-            />
-          );
-        })}
-
-        <g className="plan-spaces">
-          {plots.map((p) => {
-            const r = SPACE_RECTS.get(p.id);
-            if (!r) return null;
-            const s = styleFor(p);
-            return (
-              <g key={p.id} className={p.id === selectedId ? "sel" : undefined}>
-                <rect
-                  className={`space${s.faint ? " faint" : ""}`}
-                  x={r.x + 4}
-                  y={r.y + 4}
-                  width={r.w - 8}
-                  height={r.h - 8}
-                  rx={8}
-                  fill={s.faint ? "#fff" : s.fill}
-                  onClick={lotMode ? undefined : tap(() => onPlot(p.id))}
-                >
-                  {!lotMode && <title>{titleFor(p)}</title>}
-                </rect>
-                <text className={`space-code${s.dark ? " light" : ""}`} x={r.x + r.w / 2} y={r.y + r.h / 2}>
-                  {p.space}
-                </text>
-              </g>
-            );
-          })}
-        </g>
-
-        {lotMode &&
-          lots.map((l) => {
-            const r = LOT_RECTS.get(l.lot);
-            if (!r || !isIabaLot(l)) return null;
-            return (
+        <PlanDrawing {...drawing} />
+        {sel && selStyle && (
+          <g key={selectedId} className="picked">
+            {["ring", "gap", "grave"].map((part) => (
               <rect
-                key={`hit-${l.lot}`}
-                className="lot-hit"
-                x={r.x - 10}
-                y={r.y - 10}
-                width={r.w + 20}
-                height={r.h + 20}
-                onClick={tap(() => onLot!(l.lot))}
-              >
-                <title>{`Lot ${lotLabel(l.lot)}`}</title>
-              </rect>
-            );
-          })}
-
-        <g className="plan-labels">
-          {lots.map((l) => {
-            const r = LOT_RECTS.get(l.lot);
-            if (!r) return null;
-            const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-            return (
-              <g
-                key={l.lot}
-                className={`lot-badge${isIabaLot(l) ? "" : " dim"}${l.lot === activeLot ? " sel" : ""}`}
-              >
-                <rect x={cx - 54} y={cy - 38} width={108} height={76} rx={38} />
-                <text x={cx} y={cy + 2}>
-                  {lotLabel(l.lot)}
-                </text>
-              </g>
-            );
-          })}
-          {LANDMARK_LABELS.map(([x, y, rot, text, kind], i) => (
-            <text key={i} className={`landmark-label ${kind}`} x={x} y={y} transform={`rotate(${rot} ${x} ${y})`}>
-              {text}
-            </text>
-          ))}
-        </g>
+                key={part}
+                className={part}
+                x={sel.x + 4}
+                y={sel.y + 4}
+                width={sel.w - 8}
+                height={sel.h - 8}
+                rx={8}
+                fill={selStyle.faint ? "#fff" : selStyle.fill}
+              />
+            ))}
+          </g>
+        )}
       </svg>
 
       <div className="plan-controls">
-        <button onClick={() => zoomBy(1.6)} aria-label="Zoom in">
+        <button onClick={() => zoomBy(1.5)} aria-label="Zoom in">
           +
         </button>
-        <button onClick={() => zoomBy(1 / 1.6)} aria-label="Zoom out">
+        <button onClick={() => zoomBy(1 / 1.5)} aria-label="Zoom out">
           &minus;
         </button>
-        <button className="wide" onClick={() => fit(PLAN_BOUNDS)}>
+        <button className="wide" onClick={() => frame(PLAN_BOUNDS, true)}>
           Whole
           <br />
           section

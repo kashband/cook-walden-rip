@@ -32,6 +32,9 @@ export interface Plot extends PlotRecord {
   center: [number, number];
 }
 
+/** How a location reads to visitors, e.g. "Lot 10, space B2". */
+export const placeLabel = (p: Plot) => `Lot ${p.lot}, space ${p.space}`;
+
 export type RecordMap = Record<string, PlotRecord>;
 
 const fc = JSON.parse(plotsRaw) as GeoJSON.FeatureCollection;
