@@ -8,8 +8,9 @@ import { buildLots } from "./lots";
 import PlotDetail from "./PlotDetail";
 import Directory from "./Directory";
 import SearchBox from "./SearchBox";
-import AerialMap from "./AerialMap";
 import PlanMap, { type PlanCellStyle } from "./PlanMap";
+import OverviewMap from "./OverviewMap";
+import { ORIENTATIONS, rowNeighbours, turnFor } from "./planLayout";
 
 export type MapView = "plan" | "aerial";
 const VIEW_KEY = "iaba-map-view";
@@ -115,12 +116,13 @@ export default function VisitorMap({
   plotHref = "#/plot/",
   homeHref = "#/",
   admin = false,
-  renderPanel = (plot, onClose) => <PlotDetail plot={plot} onClose={onClose} />,
+  renderPanel,
 }: VisitorMapProps) {
   const { plots, byId } = usePlots();
   const lots = useMemo(() => buildLots(plots), [plots]);
   const selected = selectedId ? byId.get(selectedId) : undefined;
 
+  const [orientation, setOrientation] = useState<keyof typeof ORIENTATIONS>("north");
   const [detailed, setDetailed] = useState(admin);
   const [view, setViewState] = useState<MapView>(savedView);
   const setView = (v: MapView) => {
@@ -143,10 +145,6 @@ export default function VisitorMap({
     },
     [detailed],
   );
-  const titleFor = useCallback(
-    (p: Plot) => `${p.id} · ${p.person?.name ?? STATUS_LABELS[p.status] ?? p.status}`,
-    [],
-  );
   const canTap = useCallback(
     (p: Plot) => admin || FADED_TAPPABLE || groupOf(p) !== "other",
     [admin],
@@ -156,15 +154,30 @@ export default function VisitorMap({
   const map = { plots, lots, styleFor, canTap, selected, onPlot };
 
   return (
+    <>
+    {import.meta.env.VITE_PREVIEW && (
+      <div className="try-bar" role="group" aria-label="Try a direction">
+        {(Object.keys(ORIENTATIONS) as (keyof typeof ORIENTATIONS)[]).map((k) => (
+          <button key={k} aria-pressed={k === orientation} onClick={() => setOrientation(k)}>
+            {ORIENTATIONS[k].label}
+          </button>
+        ))}
+        <span>Preview, made-up names</span>
+      </div>
+    )}
     <div className={`viewer${selectedId || showNames ? " has-panel" : ""}`}>
       <div className="map-wrap">
-        {view === "plan" ? (
-          <PlanMap {...map} lotNumbers={!admin && LOT_NUMBERS === "zoomed"} spaceIds={admin} />
-        ) : (
-          <AerialMap {...map} titleFor={admin ? titleFor : undefined} />
-        )}
+        <PlanMap
+          key={orientation}
+          {...map}
+          orientation={ORIENTATIONS[orientation]}
+          photo={view === "aerial"}
+          lotNumbers={!admin && LOT_NUMBERS === "zoomed"}
+          spaceIds={admin}
+        />
 
-        <div className={`map-top${view === "plan" ? " plan-top" : ""}`}>
+        {!selected && <OverviewMap orientation={ORIENTATIONS[orientation]} />}
+        <div className="map-top plan-top">
           <div className="view-switch" role="group" aria-label="Map style">
             <button aria-pressed={view === "plan"} onClick={() => setView("plan")}>
               Plan
@@ -184,7 +197,14 @@ export default function VisitorMap({
         <Legend detailed={detailed} setDetailed={setDetailed} landmarks={view === "plan"} />
       </div>
 
-      {selected && renderPanel(selected, close)}
+      {selected &&
+        (renderPanel?.(selected, close) ?? (
+          <PlotDetail
+            plot={selected}
+            onClose={close}
+            {...rowNeighbours(selected, plots.filter(canTap), turnFor(ORIENTATIONS[orientation]))}
+          />
+        ))}
       {!selected && showNames && <Directory onClose={close} />}
       {selectedId && !selected && (
         <aside className="plot-panel">
@@ -198,5 +218,6 @@ export default function VisitorMap({
         </aside>
       )}
     </div>
+    </>
   );
 }

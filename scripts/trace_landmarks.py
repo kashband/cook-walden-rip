@@ -40,10 +40,16 @@ TRACES = {
     "hedge_sw": [
         (781, 926), (706, 999), (637, 1069), (737, 1172), (831, 1265), (925, 1358), (967, 1401),
     ],
+    # Edge of the woods behind the road (closed shape; runs off the photo to the east).
+    "woods": [
+        (762, 282), (876, 370), (990, 457), (1094, 555), (1198, 652), (1297, 702), (1382, 752),
+        (1398, 853), (1362, 939), (1355, 1029), (1346, 1115), (1300, 1191), (1233, 1285), (1199, 1375),
+        (1229, 1489), (1286, 1592), (1698, 2061), (2737, 1094), (1413, -324),
+    ],
 }
 
 # Measured widths, metres.
-WIDTHS = {"road": 4.4, "branch": 4.4, "track": 2.6, "hedge_nw": 1.1, "hedge_sw": 0.9}
+WIDTHS = {"road": 4.4, "branch": 4.4, "track": 2.6, "hedge_nw": 1.1, "hedge_sw": 0.9, "woods": 0}
 
 
 def main() -> None:

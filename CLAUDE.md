@@ -132,6 +132,14 @@ Road and hedges are traced from the 2021 photo by `scripts/trace_landmarks.py` �
 runs **outside lots 47–61**, not in the narrow gap beside lots 48–58 (a few trees remain there,
 the layout's green cells); the bottom arm has an opening near lots 27/32.
 
+Map direction (**prototype 2027-01-01, owner still choosing**): `ORIENTATIONS` in
+`src/planLayout.ts` holds north up (I-35 on the left, the default for now) and south up (I-35 on
+the right, woods on the left). The aerial photo is drawn by `PlanMap` too, so both views turn
+together; Leaflet is left only in `/editor`. I-35 is a marker at the screen edge
+(`src/HighwayAnchor.tsx`), not to scale; `src/OverviewMap.tsx` is the whole cemetery from
+OpenStreetMap-derived data (`data/overview.json`, keep the credit). `VITE_PREVIEW=1` adds the
+switch between directions.
+
 Privacy scope (owner-approved 2026-07-12): deceased names + burial dates are public;
 owner names are public on vacant plots only. The workbook's Notes column (Deeded/AB/
 anecdotes) is internal — never export it.
