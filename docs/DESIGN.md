@@ -15,8 +15,8 @@ Section center: `30.43730366645736, -97.66220675345387`.
 
 ```
 Vite + React + TypeScript (static build)
-├── Leaflet via react-leaflet         — map shell
-│   └── Esri World Imagery tiles      — satellite base layer
+├── PlanMap (SVG, north up)           — visitor map: plan drawing or 2021 aerial photo
+├── Leaflet + Esri World Imagery      — /editor only
 ├── data/plots.geojson                — plot polygons + status/person properties
 ├── data/section.geojson              — IABA section boundary
 ├── #/plot/<id> hash routes           — shareable per-plot pages on a static host
@@ -33,16 +33,15 @@ or by hand) and committing.
   Free with attribution ("Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics…").
   Current-state imagery (~30 cm effective here): shows recent burials, but headstones
   are soft blobs at plot zoom.
-- **Detail layer: TxGIO StratMap 2019 6-inch orthoimagery** (public domain, leaf-off).
-  A one-time high-res crop of the section was exported from the
-  `StratMap/StratMap19_NCCIR_CapArea` ImageServer and committed as
-  `public/imagery/iaba-2019-txgio.jpg`, rendered as a toggleable Leaflet ImageOverlay
-  pinned to its exact export bbox (see `TXGIO_OVERLAY_BOUNDS` in `src/config.ts`).
-  Individual grave markers are clearly visible — this is the alignment reference for
-  the grid editor. Caveat: it predates ~2019 burials, so it shows fewer graves than
-  the Esri layer; occupancy truth comes from the survey, not imagery.
-  (The StratMap21 flight does not cover this location; check newer CapArea flights
-  when TxGIO publishes them.)
+- **Detail layer: TxGIO StratMap 2021 6-inch orthoimagery** (public domain, leaf-off,
+  flown 4 January 2021). `scripts/export_photo.py` crops it from TxGIO's public bucket to
+  `public/imagery/iaba-2021-stratmap.jpg`, pinned to its exact bbox
+  (`TXGIO_OVERLAY_BOUNDS` in `src/config.ts`). Individual grave markers are visible; it is
+  the reference for the placement and the landmarks. It shows no burials after that date.
+  It replaced a 2019 crop on 2027-01-01: that one predates today's hedge, and its bounds
+  were wrong (the server had widened the export, so it was squashed ~14% north-south),
+  which is why the graves never lined up. CAPCOG's 12-inch January 2022 photo (same
+  bucket, `capcog-2022-nccir-12in`) was used as a second reference.
 - **Do not use Google Maps/Earth tiles** — their license prohibits use outside Google's
   own APIs and prohibits this kind of overlay reuse.
 - **Future upgrade:** a drone orthophoto of just the IABA section, georeferenced and
@@ -54,7 +53,7 @@ Owner-provided official diagram of the section (added 2026-07-05; rendered PNG
 alongside). Structure: 52 numbered lots (01–36, 47–62; 37–46 don't exist), each up to
 16 spaces in a fixed pattern — top row `A1 A2 A3 A4 B1 B2 B3 B4`, bottom row
 `C1 C2 C3 C4 D1 D2 D3 D4`. Plot ID = `{lot}-{space}` (e.g. `14-B3`). Lots 59–62 are
-dashed (likely future). The diagram is rotated relative to the ground: ~120° clockwise
+dashed (likely future). The diagram is rotated relative to the ground: ~135° clockwise
 brings it into alignment. This document is the source of truth for IDs and statuses;
 imagery is only for georeferencing, and the field survey adds person data.
 

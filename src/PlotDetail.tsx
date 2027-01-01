@@ -21,7 +21,15 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 }
 
-export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () => void }) {
+interface PlotDetailProps {
+  plot: Plot;
+  onClose: () => void;
+  /** The blue graves on either side in the same row, as they lie on screen. */
+  left?: Plot;
+  right?: Plot;
+}
+
+export default function PlotDetail({ plot, onClose, left, right }: PlotDetailProps) {
   // Without the records server we only know statuses, not who is buried or owns a plot.
   const offline = usePlots().source === "bundled";
   const mailto =
@@ -49,6 +57,13 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
       ) : (
         <h2>{placeLabel(plot)}</h2>
       )}
+      {(left || right) && (
+        <div className="neighbours" role="group" aria-label="Graves in this row">
+          {left ? <a href={`#/plot/${left.id}`} aria-label="Grave to the left">&larr; Left</a> : <span />}
+          <small>Not the right one?</small>
+          {right ? <a href={`#/plot/${right.id}`} aria-label="Grave to the right">Right &rarr;</a> : <span />}
+        </div>
+      )}
       <div className="status-badge">
         <span className={`swatch g-${group}`} style={{ background: GROUP_FILL[group] }} />
         {GROUP_LABELS[group]}
@@ -73,8 +88,7 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
       )}
 
       <p className="disclaimer">
-        Demo — statuses, owners, and burial records come from IABA&rsquo;s internal records
-        (2026); positions are approximate.
+        Demo — statuses, owners, and burial records come from IABA&rsquo;s internal records (2026); positions are approximate.
       </p>
     </aside>
   );

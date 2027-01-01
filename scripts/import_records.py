@@ -25,12 +25,13 @@ Usage: python3 scripts/import_records.py [path/to/CW.xlsx]
 """
 
 import json
-import math
 import re
 import sys
 from pathlib import Path
 
 import openpyxl
+
+from placement import Placement
 
 ROOT = Path(__file__).resolve().parent.parent
 PLOTS = ROOT / "data/plots.geojson"
@@ -48,8 +49,6 @@ CORRECTIONS: dict[str, dict[str, str]] = (
     json.loads(CORRECTIONS_FILE.read_text()) if CORRECTIONS_FILE.exists() else {}
 )
 
-M_PER_DEG_LAT = 111_320
-
 
 def to_plot_id(sheet_id: str) -> str:
     """Workbook '4A-2' -> map '04-A2'."""
@@ -57,28 +56,6 @@ def to_plot_id(sheet_id: str) -> str:
     if not m:
         raise ValueError(f"unparseable space ID: {sheet_id!r}")
     return f"{int(m.group(1)):02d}-{m.group(2)}{m.group(3)}"
-
-
-def place_rect(rect, origin, params):
-    """Replicate src/layout.ts toLatLng for one rect_px -> polygon ring."""
-    cx, cy = origin
-    anchor = params["anchor"]
-    sx = params["spaceWidthM"] / 70.0
-    sy = params["spaceDepthM"] / 103.0
-    theta = math.radians(params["rotationDeg"])
-    cos, sin = math.cos(theta), math.sin(theta)
-    m_per_deg_lng = M_PER_DEG_LAT * math.cos(math.radians(anchor["lat"]))
-
-    def ll(px, py):
-        e0 = (px - cx) * sx
-        n0 = -(py - cy) * sy
-        e = e0 * cos + n0 * sin
-        n = -e0 * sin + n0 * cos
-        return [anchor["lng"] + e / m_per_deg_lng, anchor["lat"] + n / M_PER_DEG_LAT]
-
-    x0, y0, x1, y1 = rect
-    ring = [ll(x0, y0), ll(x1, y0), ll(x1, y1), ll(x0, y1)]
-    return ring + [ring[0]]
 
 
 def main() -> None:
@@ -89,8 +66,7 @@ def main() -> None:
     plots = {f["properties"]["id"]: f for f in fc["features"]}
 
     # -- 1. sync statuses/colors from the digitized layout; append new spaces --
-    xs0, ys0, xs1, ys1 = zip(*(s["rect_px"] for s in layout["spaces"]))
-    origin = ((min(xs0) + max(xs1)) / 2, (min(ys0) + max(ys1)) / 2)
+    place = Placement(params, layout["spaces"])
     changed, added = [], []
     for s in layout["spaces"]:
         f = plots.get(s["id"])
@@ -102,7 +78,7 @@ def main() -> None:
                     "status": s["status"], "color": s["color"],
                 },
                 "geometry": {"type": "Polygon",
-                             "coordinates": [place_rect(s["rect_px"], origin, params)]},
+                             "coordinates": [place.ring(s["rect_px"])]},
             }
             fc["features"].append(f)
             added.append(s["id"])

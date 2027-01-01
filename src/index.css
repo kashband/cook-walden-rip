@@ -960,3 +960,190 @@ body {
     bottom: 12px;
   }
 }
+
+/* Woods, and the plan drawn over the aerial photo. */
+.plan .woods {
+  fill: #dfe7d6;
+}
+.plan .tree {
+  fill: #c6d5b8;
+}
+.plan .tree.t1 {
+  fill: #d0dcc4;
+}
+.plan .tree.t2 {
+  fill: #bccdae;
+}
+.plan .landmark-label.woods {
+  fill: #4c6b3c;
+}
+.plan.photo {
+  background: #6b6456;
+}
+.plan.photo .space.faint {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.35);
+}
+.plan.photo .space:not(.faint) {
+  fill-opacity: 0.85;
+}
+
+/* I-35 at the edge of the map: says which way it is, not how it looks to scale. */
+.highway {
+  position: absolute;
+  z-index: 700;
+  color: #fff;
+  font: 700 14px/1.2 system-ui, sans-serif;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 0;
+  background:
+    repeating-linear-gradient(#f3d35b 0 18px, transparent 18px 40px) 7px 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(#f3d35b 0 18px, transparent 18px 40px) calc(100% - 7px) 0 / 2px 100% no-repeat,
+    #57534e;
+}
+.highway .shield {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.highway .end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.highway .end > span,
+.highway .far {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+.highway i {
+  font-weight: 500;
+  font-style: normal;
+}
+.highway b {
+  font-size: 20px;
+  line-height: 1;
+}
+.highway .far {
+  font-weight: 500;
+}
+.plan-wrap ~ .map-top,
+.plan-wrap ~ .map-legend {
+  left: 66px;
+}
+@media (max-width: 700px) {
+  .highway {
+    font-size: 12px;
+    width: 38px;
+  }
+  .highway .shield {
+    width: 32px;
+    height: 32px;
+  }
+  .plan-wrap ~ .map-top,
+  .plan-wrap ~ .map-legend {
+    left: 46px;
+  }
+}
+
+/* The whole cemetery in miniature. */
+.overview {
+  position: absolute;
+  z-index: 690;
+  top: 84px;
+  left: 12px;
+  width: 210px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+.plan-wrap ~ .overview {
+  left: 66px;
+}
+.overview svg {
+  display: block;
+  width: 100%;
+  background: #eef2e8;
+  border-radius: 7px;
+}
+.overview path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.ov-drives {
+  stroke: #a8a294;
+  stroke-width: 9;
+}
+.ov-highway {
+  stroke: #57534e;
+  stroke-width: 20;
+}
+.ov-here {
+  fill: #24427e;
+  stroke: #fff;
+  stroke-width: 10;
+}
+.overview text {
+  font: 700 58px system-ui, sans-serif;
+  text-anchor: middle;
+  fill: #1c1917;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 14;
+}
+.overview figcaption {
+  padding: 3px 4px 0;
+  font: 500 11px system-ui, sans-serif;
+  color: #57534e;
+}
+@media (max-width: 700px) {
+  .overview {
+    display: none;
+  }
+}
+
+/* Step to the next grave in the row: graves are narrow, so a tap can land next door. */
+.neighbours {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0.4rem 0 0.7rem;
+}
+.neighbours a,
+.neighbours span {
+  min-width: 88px;
+}
+.neighbours a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 2px solid #14532d;
+  border-radius: 10px;
+  color: #14532d;
+  font-weight: 600;
+  text-decoration: none;
+}
+.neighbours small {
+  color: #57534e;
+  text-align: center;
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .has-panel .highway i,
+  .has-panel .highway .far {
+    display: none;
+  }
+}

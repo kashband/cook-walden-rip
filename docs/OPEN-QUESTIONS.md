@@ -59,7 +59,9 @@ build around them (placeholder data, clearly marked) until resolved.
   unusable. Resolves "Buried vs Used" and (mostly) the dark-gray question.
 - 2026-07-07 — **Placement calibrated by owner** in the editor: rotation 137° CW,
   1.0 m × 3.0 m spaces, anchor 30.437269, -97.662204 → data/plots.geojson (M2 done).
-  Resolves exact rotation and space dimensions.
+  Superseded 2027-01-01: the owner called it a best guess; refit to the markers in the
+  2021/2022 aerial photos (`scripts/place_plots.py`). Tape measurements on site would still
+  be the only way to confirm it to better than about half a grave.
 - 2026-07-12 — **IABA records workbook (CW.xlsx) obtained and reconciled.** All 159
   member-space IDs map 1:1 to the map's convention (`4A-2` ↔ `04-A2`); 48/48 lots'
   grid colors match the digitization. Resolves:

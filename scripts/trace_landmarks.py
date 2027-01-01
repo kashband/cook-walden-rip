@@ -1,69 +1,66 @@
 #!/usr/bin/env python3
-"""Landmarks (the paved road and the hedges) for the plan drawing.
+"""Landmarks (road and hedges) for the plan drawing -> data/landmarks.json.
 
-Hand-traced from the 2019 TxGIO orthophoto (public/imagery/iaba-2019-txgio.jpg,
-2000x2000 px) on 2026-12-24, then pushed through the inverse of the owner's plot
-placement (anchor + 137 deg rotation + 1.0 m x 3.0 m spaces, stored in the
-metadata of data/plots.geojson) into layout-diagram pixels, the frame the plan
-drawing uses. Output: data/landmarks.json.
+Hand-traced on 2027-01-01 from the January 2021 aerial photo
+(public/imagery/iaba-2021-stratmap.jpg, 2000x2000 px) and written as [lng, lat], so
+they stay put when the grave placement changes. Good to roughly half a metre.
+
+The hedges are the ones standing since about 2020: the south-west arm was replanted
+further out, past lots 47-61. (The older 2019 photo still shows the previous one, where
+a line of trees now grows along lots 50-58: the green cells of the official layout.)
 
 Re-run after changing a trace:  python3 scripts/trace_landmarks.py
 """
 import json
-import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Photo export bbox, matching TXGIO_OVERLAY_BOUNDS in src/config.ts.
+# Photo bounds, matching TXGIO_OVERLAY_BOUNDS in src/config.ts.
 PHOTO = {"south": 30.43635, "west": -97.6633, "north": 30.43825, "east": -97.6611, "px": 2000}
 
-# Traced centrelines, photo pixels (x right, y down).
+# Centrelines in photo pixels (x right, y down).
 TRACES = {
-    # Paved road that curves around the section, from its NW end to its S end.
     "road": [
-        (600, 480), (700, 520), (800, 560), (900, 590), (1000, 635), (1080, 670),
-        (1140, 710), (1190, 760), (1230, 810), (1260, 860), (1278, 910), (1283, 970),
-        (1275, 1030), (1255, 1090), (1225, 1140), (1185, 1190), (1140, 1240),
-        (1085, 1300), (1030, 1400), (960, 1500), (900, 1600),
+        (676, 427), (761, 477), (854, 520), (948, 562), (1036, 609), (1118, 661), (1155, 691),
+        (1188, 726), (1217, 763), (1244, 803), (1263, 850), (1276, 902), (1279, 977), (1277, 1067),
+        (1260, 1121), (1236, 1164), (1210, 1206), (1183, 1246), (1155, 1285), (1127, 1325), (1098, 1364),
+        (1071, 1404), (1043, 1443), (1017, 1485), (993, 1528), (956, 1600), (937, 1662), (939, 1713),
+        (968, 1758), (1023, 1810), (1082, 1859),
     ],
-    # Side road branching east off the curve.
-    "spur": [(1268, 1105), (1360, 1150), (1450, 1195)],
-    # Hedge on the section's NW side.
-    "hedge_nw": [(1015, 712), (930, 780), (860, 840), (800, 895)],
-    # Hedge on the section's SW side (meets the NW one at the west corner).
-    "hedge_sw": [(760, 945), (830, 1010), (920, 1080), (1000, 1150), (1080, 1225)],
+    "branch": [
+        (927, 1693), (885, 1718), (848, 1748), (790, 1782),
+    ],
+    "track": [
+        (1277, 1121), (1329, 1164), (1400, 1201), (1462, 1247), (1507, 1308), (1560, 1414),
+    ],
+    "hedge_nw": [
+        (1018, 693), (908, 800), (803, 902),
+    ],
+    "hedge_sw": [
+        (781, 926), (706, 999), (637, 1069), (737, 1172), (831, 1265), (925, 1358), (967, 1401),
+    ],
+    # Edge of the woods behind the road (closed shape; runs off the photo to the east).
+    "woods": [
+        (762, 282), (876, 370), (990, 457), (1094, 555), (1198, 652), (1297, 702), (1382, 752),
+        (1398, 853), (1362, 939), (1355, 1029), (1346, 1115), (1300, 1191), (1233, 1285), (1199, 1375),
+        (1229, 1489), (1286, 1592), (1698, 2061), (2737, 1094), (1413, -324),
+    ],
 }
+
+# Measured widths, metres.
+WIDTHS = {"road": 4.4, "branch": 4.4, "track": 2.6, "hedge_nw": 1.1, "hedge_sw": 0.9, "woods": 0}
 
 
 def main() -> None:
-    layout = json.loads((ROOT / "data/reference/layout-spaces.json").read_text())
-    params = json.loads((ROOT / "data/plots.geojson").read_text())["metadata"]["params"]
-    cell_w, cell_h = layout["cell_px"]
-    rects = [s["rect_px"] for s in layout["spaces"]]
-    cx = (min(r[0] for r in rects) + max(r[2] for r in rects)) / 2
-    cy = (min(r[1] for r in rects) + max(r[3] for r in rects)) / 2
-
-    lat0, lng0 = params["anchor"]["lat"], params["anchor"]["lng"]
-    m_lat = 111_320
-    m_lng = m_lat * math.cos(math.radians(lat0))
-    th = math.radians(params["rotationDeg"])
-    cos, sin = math.cos(th), math.sin(th)
-    sx = params["spaceWidthM"] / cell_w
-    sy = params["spaceDepthM"] / cell_h
-
-    def to_diagram(i: float, j: float) -> list[float]:
-        lng = PHOTO["west"] + i * (PHOTO["east"] - PHOTO["west"]) / PHOTO["px"]
-        lat = PHOTO["north"] - j * (PHOTO["north"] - PHOTO["south"]) / PHOTO["px"]
-        e, n = (lng - lng0) * m_lng, (lat - lat0) * m_lat
-        # Inverse of the rotation in src/layout.ts placeLayout().
-        e0, n0 = cos * e - sin * n, sin * e + cos * n
-        return [round(e0 / sx + cx, 1), round(-n0 / sy + cy, 1)]
+    def lnglat(i: float, j: float) -> list[float]:
+        p = PHOTO
+        return [round(p["west"] + i * (p["east"] - p["west"]) / p["px"], 7),
+                round(p["north"] - j * (p["north"] - p["south"]) / p["px"], 7)]
 
     out = {
-        "source": "hand-traced from public/imagery/iaba-2019-txgio.jpg; see scripts/trace_landmarks.py",
-        "frame": "layout diagram pixels (data/reference/layout-spaces.json)",
-        **{k: [to_diagram(*p) for p in v] for k, v in TRACES.items()},
+        "source": "hand-traced from public/imagery/iaba-2021-stratmap.jpg; see scripts/trace_landmarks.py",
+        **{k: {"widthM": WIDTHS[k], "line": [lnglat(*p) for p in v]} for k, v in TRACES.items()},
     }
     (ROOT / "data/landmarks.json").write_text(json.dumps(out, indent=1) + "\n")
     print({k: len(v) for k, v in TRACES.items()})
