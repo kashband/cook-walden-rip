@@ -117,22 +117,10 @@ export const LANDMARK_LABELS: Label[] = [
 ];
 
 /**
- * Which way is up. `up` is the compass bearing at the top of the screen. The graves' rows
- * run at 135°/225°, so they are only level when `up` is 135.
+ * Degrees the upright drawing turns so that north is at the top of the screen, as the owner
+ * chose: I-35, about 0.4 mile west, is on the left and the woods are on the right.
  */
-export interface Orientation {
-  label: string;
-  up: number;
-  /** Screen side I-35 is on; it lies about 0.4 mile west and runs roughly north-south. */
-  highway: "left" | "right" | "corner";
-}
-export const ORIENTATIONS = {
-  north: { label: "I-35 on the left (north up)", up: 0, highway: "left" },
-  woods: { label: "I-35 on the right (south up)", up: 180, highway: "right" },
-} satisfies Record<string, Orientation>;
-
-/** Degrees to turn the upright drawing for an orientation. */
-export const turnFor = (o: Orientation) => DEFAULT_PLACEMENT.rotationDeg - o.up;
+export const TURN = DEFAULT_PLACEMENT.rotationDeg;
 
 export function turned([x, y]: Pt, deg: number): Pt {
   const t = (deg * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t);
@@ -147,10 +135,10 @@ export function turnedBox(pts: Pt[], deg: number, pad: number): Rect {
 }
 
 /** The nearest of `among` on each side of a grave in its own row, left and right as seen on screen. */
-export function rowNeighbours<T extends { id: string }>(of: T, among: T[], turn: number): { left?: T; right?: T } {
+export function rowNeighbours<T extends { id: string }>(of: T, among: T[]): { left?: T; right?: T } {
   const at = SPACE_RECTS.get(of.id), sides: { left?: T; right?: T } = {};
   if (!at) return sides;
-  const best = { left: Infinity, right: Infinity }, flip = Math.cos((turn * Math.PI) / 180) < 0 ? -1 : 1;
+  const best = { left: Infinity, right: Infinity }, flip = Math.cos((TURN * Math.PI) / 180) < 0 ? -1 : 1;
   for (const p of among) {
     const r = SPACE_RECTS.get(p.id);
     if (!r || p.id === of.id || Math.abs(r.y - at.y) > at.h / 2) continue;

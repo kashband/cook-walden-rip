@@ -995,14 +995,8 @@ body {
   color: #fff;
   font: 700 14px/1.2 system-ui, sans-serif;
   pointer-events: none;
-}
-.highway .shield {
-  width: 38px;
-  height: 38px;
-  flex: none;
-}
-.highway.side {
   top: 0;
+  left: 0;
   bottom: 0;
   width: 54px;
   display: flex;
@@ -1016,11 +1010,10 @@ body {
     repeating-linear-gradient(#f3d35b 0 18px, transparent 18px 40px) calc(100% - 7px) 0 / 2px 100% no-repeat,
     #57534e;
 }
-.highway.side.right {
-  right: 0;
-}
-.highway.side.left {
-  left: 0;
+.highway .shield {
+  width: 38px;
+  height: 38px;
+  flex: none;
 }
 .highway .end {
   display: flex;
@@ -1044,74 +1037,23 @@ body {
 .highway .far {
   font-weight: 500;
 }
-.highway.corner {
-  right: 12px;
-  bottom: 340px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border-radius: 10px;
-  background: #57534e;
-}
-.hw-right .plan-controls {
-  right: 66px;
-}
-.hw-right ~ .zoom-hint {
-  right: 66px;
-}
-.hw-right ~ .map-top {
-  right: 66px;
-}
-.hw-left ~ .map-top,
-.hw-left ~ .map-legend {
+.plan-wrap ~ .map-top,
+.plan-wrap ~ .map-legend {
   left: 66px;
 }
 @media (max-width: 700px) {
   .highway {
     font-size: 12px;
-  }
-  .highway.side {
     width: 38px;
   }
-  .highway.side .shield {
+  .highway .shield {
     width: 32px;
     height: 32px;
   }
-  .hw-right .plan-controls,
-  .hw-right ~ .zoom-hint,
-  .hw-right ~ .map-top {
-    right: 46px;
-  }
-  .hw-left ~ .map-top,
-  .hw-left ~ .map-legend {
+  .plan-wrap ~ .map-top,
+  .plan-wrap ~ .map-legend {
     left: 46px;
   }
-}
-
-/* Preview only: switch between directions. */
-.try-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: #fef3c7;
-  font: 500 13px system-ui, sans-serif;
-}
-.try-bar button {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1.5px solid #78716c;
-  border-radius: 8px;
-  background: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.try-bar button[aria-pressed="true"] {
-  background: #1c1917;
-  color: #fff;
 }
 
 /* The whole cemetery in miniature. */
@@ -1128,7 +1070,7 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   pointer-events: none;
 }
-.hw-left ~ .overview {
+.plan-wrap ~ .overview {
   left: 66px;
 }
 .overview svg {

@@ -34,7 +34,8 @@ one Hostinger shared plan (static build + a few PHP files), no paid services bey
 
 - **Static site, no backend, no auth.** Plot data lives in flat files in the repo;
   updates are file edits.
-- **Geo-accurate map:** Leaflet over Esri World Imagery satellite tiles; plots are
+- **Geo-accurate map:** Leaflet over Esri World Imagery satellite tiles
+  (visitor map replaced by `PlanMap` 2027-01-01, see "Map direction"); plots are
   GeoJSON polygons at real lat/lng. (Google tiles are license-prohibited for this use.)
 - **Grid authoring:** a dev-only in-app grid generator/editor (`/editor` route) that
   parametrically generates the plot grid and exports GeoJSON — never hand-draw plots.
@@ -117,9 +118,9 @@ and plain, only when zoomed in (`LOT_NUMBERS` in `src/config.ts`), and faded gra
 nothing (`FADED_TAPPABLE`). Scroll zoom is proportional and eased (`src/smoothZoom.ts`).
 The plan's view lives outside React so moving the map never rebuilds its shapes.
 
-Plan drawing (approved by owner 2026-12-23): the **default** visitor view is an upright
+Plan drawing (approved by owner 2026-12-23): the **default** visitor view is a
 drawing of the official layout (`src/PlanMap.tsx`, geometry in `src/planLayout.ts`), with the
-**paved road and the hedges as orientation landmarks**. "Aerial photo" (the Leaflet map) is the
+**paved road and the hedges as orientation landmarks**. "Aerial photo" is the
 second view; the choice is remembered per browser. Colours come only from `src/groups.ts`.
 
 Placement (refit 2027-01-01, at the owner's request): the graves are fitted to the markers
@@ -132,13 +133,12 @@ Road and hedges are traced from the 2021 photo by `scripts/trace_landmarks.py` �
 runs **outside lots 47–61**, not in the narrow gap beside lots 48–58 (a few trees remain there,
 the layout's green cells); the bottom arm has an opening near lots 27/32.
 
-Map direction (**prototype 2027-01-01, owner still choosing**): `ORIENTATIONS` in
-`src/planLayout.ts` holds north up (I-35 on the left, the default for now) and south up (I-35 on
-the right, woods on the left). The aerial photo is drawn by `PlanMap` too, so both views turn
-together; Leaflet is left only in `/editor`. I-35 is a marker at the screen edge
-(`src/HighwayAnchor.tsx`), not to scale; `src/OverviewMap.tsx` is the whole cemetery from
-OpenStreetMap-derived data (`data/overview.json`, keep the credit). `VITE_PREVIEW=1` adds the
-switch between directions.
+Map direction (decided by owner 2027-01-01): **north up, I-35 on the left**, woods on the right
+(`TURN` in `src/planLayout.ts`). The aerial photo is drawn by `PlanMap` too, so both views match;
+Leaflet is left only in `/editor`. I-35 is a marker at the screen edge (`src/HighwayAnchor.tsx`),
+not to scale; `src/OverviewMap.tsx` is the whole cemetery from OpenStreetMap-derived data
+(`data/overview.json`, keep the credit). Graves are narrow on a phone, so the details panel has
+Left/Right buttons to step along the row.
 
 Privacy scope (owner-approved 2026-07-12): deceased names + burial dates are public;
 owner names are public on vacant plots only. The workbook's Notes column (Deeded/AB/

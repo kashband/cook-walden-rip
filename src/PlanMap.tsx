@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { Plot } from "./plots";
 import type { Lot } from "./lots";
 import { lotLabel } from "./lots";
@@ -17,10 +17,9 @@ import {
   WALKWAYS,
   WOODS,
   smoothPath,
-  turnFor,
+  TURN,
   turned,
   turnedBox,
-  type Orientation,
   type Pt,
   type Rect,
 } from "./planLayout";
@@ -46,7 +45,6 @@ interface DrawingProps {
   spaceIds: boolean;
   /** Draw over the aerial photo instead of the plain ground. */
   photo: boolean;
-  orientation: Orientation;
 }
 
 interface PlanMapProps extends DrawingProps {
@@ -54,6 +52,8 @@ interface PlanMapProps extends DrawingProps {
   onPlot: (id: string) => void;
 }
 
+/** The whole section, as turned on screen. */
+const BOUNDS = turnedBox(SECTION_OUTLINE, TURN, 130);
 /** Width of a grave in drawing units; scales below are screen px per drawing unit. */
 const GRAVE_W = [...SPACE_RECTS.values()][0].w;
 /** Closest zoom: a grave about 72 px wide, so its surroundings always stay in view. */
@@ -114,12 +114,10 @@ const PlanDrawing = memo(function PlanDrawing({
   lotNumbers,
   spaceIds,
   photo,
-  orientation,
 }: DrawingProps) {
-  const turn = turnFor(orientation);
-  const upright = (x: number, y: number) => `rotate(${-turn} ${x} ${y})`;
+  const upright = (x: number, y: number) => `rotate(${-TURN} ${x} ${y})`;
   return (
-    <g transform={`rotate(${turn})`}>
+    <g transform={`rotate(${TURN})`}>
       {photo ? (
         <image href={TXGIO_OVERLAY_URL} width={1} height={1} preserveAspectRatio="none" transform={PHOTO_MATRIX} />
       ) : (
@@ -173,9 +171,9 @@ const PlanDrawing = memo(function PlanDrawing({
           );
         })}
       {LANDMARK_LABELS.map(([x, y, dir, text, kind, arrow], i) => {
-        const [angle, flipped] = readable(dir + turn);
+        const [angle, flipped] = readable(dir + TURN);
         return (
-          <text key={i} className={`landmark-label ${kind}`} x={x} y={y} transform={`rotate(${angle - turn} ${x} ${y})`}>
+          <text key={i} className={`landmark-label ${kind}`} x={x} y={y} transform={`rotate(${angle - TURN} ${x} ${y})`}>
             {arrow ? (flipped ? `← ${text}` : `${text} →`) : text}
           </text>
         );
@@ -197,9 +195,7 @@ interface View {
  * ~700 shapes aren't rebuilt on every frame.
  */
 export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) {
-  const { plots, styleFor, canTap, orientation, photo } = drawing;
-  const turn = turnFor(orientation);
-  const BOUNDS = useMemo(() => turnedBox(SECTION_OUTLINE, turn, 130), [turn]);
+  const { plots, styleFor, canTap, photo } = drawing;
   const svgRef = useRef<SVGSVGElement>(null);
   const view = useRef<View>({ x: 0, y: 0, s: 1 });
   const size = useRef({ w: 1, h: 1, winW: 0, winH: 0 });
@@ -275,7 +271,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
 
   const frame = (r: Rect, animate: boolean) => {
     const { w, h } = size.current, strip = stripWidth();
-    const midX = (w - strip) / 2 + (orientation.highway === "left" ? strip : 0);
+    const midX = (w + strip) / 2;
     // Clear of the search bar, unless it takes up too much of a small screen.
     const top = Math.min(h * 0.25, (svgRef.current!.closest(".map-wrap")?.querySelector(".map-top")?.clientHeight ?? 0) + 12);
     glide(r.x + r.w / 2, r.y + r.h / 2, midX, (h + top) / 2, Math.min((w - strip) / r.w, (h - top) / r.h), animate);
@@ -283,11 +279,11 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
   const frameStart = () => {
     const { w, h } = size.current;
     if (h <= w * 0.9) return frame(BOUNDS, false);
-    const s = PHONE_START_PX / GRAVE_W, [x, y] = turned(PHONE_CENTER, turn);
-    glide(x, y, (w - stripWidth()) / 2 + (orientation.highway === "left" ? stripWidth() : 0), h * 0.56, s, false);
+    const s = PHONE_START_PX / GRAVE_W, [x, y] = turned(PHONE_CENTER, TURN);
+    glide(x, y, (w + stripWidth()) / 2, h * 0.56, s, false);
   };
-  /** Width the I-35 strip takes off the side of the map. */
-  const stripWidth = () => svgRef.current?.parentElement?.querySelector(".highway.side")?.clientWidth ?? 0;
+  /** Width the I-35 strip takes off the left of the map. */
+  const stripWidth = () => svgRef.current?.parentElement?.querySelector(".highway")?.clientWidth ?? 0;
 
   /** Adopt the svg's current size. The details panel must not shift the map, so the top-left stays put. */
   const syncSize = () => {
@@ -321,7 +317,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
     const r = SPACE_RECTS.get(selectedRef.current ?? "");
     if (!r) return;
     const v = view.current, { w, h } = size.current;
-    const [x, y] = turned(centerOf(r), turn);
+    const [x, y] = turned(centerOf(r), TURN);
     const px = (x - v.x) * v.s, py = (y - v.y) * v.s;
     const s = Math.max(v.s, MIN_PICKED_PX / GRAVE_W);
     const [toX, toY] = revealPoint(px, py, w, h, safeInsets(svgRef.current!.closest(".map-wrap")));
@@ -365,7 +361,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
     const r = selectedId ? SPACE_RECTS.get(selectedId) : undefined;
     let px = w / 2, py = h / 2;
     if (r) {
-      const c = turned(centerOf(r), turn), x = (c[0] - v.x) * v.s, y = (c[1] - v.y) * v.s;
+      const c = turned(centerOf(r), TURN), x = (c[0] - v.x) * v.s, y = (c[1] - v.y) * v.s;
       if (x > 0 && y > 0 && x < w && y < h) [px, py] = [x, y];
     }
     glide(v.x + px / v.s, v.y + py / v.s, px, py, clamp(v.s * f, lo, hi));
@@ -374,7 +370,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
   /** The grave a tap means: the one under it, or the nearest one within reach. */
   const pick = (clientX: number, clientY: number, pointerType: string): string | undefined => {
     const v = view.current, [px, py] = local(clientX, clientY);
-    const [x, y] = turned([v.x + px / v.s, v.y + py / v.s], -turn);
+    const [x, y] = turned([v.x + px / v.s, v.y + py / v.s], -TURN);
     let best: string | undefined, bestD = tapReach(pointerType) / v.s;
     for (const p of plots) {
       const r = SPACE_RECTS.get(p.id);
@@ -442,7 +438,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
   const selStyle = selected && styleFor(selected);
 
   return (
-    <div className={`plan-wrap hw-${orientation.highway}`}>
+    <div className="plan-wrap">
       <svg
         ref={svgRef}
         className={`plan${photo ? " photo" : ""}`}
@@ -456,7 +452,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
       >
         <PlanDrawing {...drawing} />
         {sel && selStyle && (
-          <g key={selectedId} className="picked" transform={`rotate(${turn})`}>
+          <g key={selectedId} className="picked" transform={`rotate(${TURN})`}>
             {["ring", "gap", "grave"].map((part) => (
               <rect
                 key={part}
@@ -473,7 +469,7 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
         )}
       </svg>
 
-      <HighwayAnchor orientation={orientation} />
+      <HighwayAnchor />
 
       <div className="plan-controls">
         <button onClick={() => zoomBy(1.5)} aria-label="Zoom in">
@@ -489,12 +485,10 @@ export default function PlanMap({ selected, onPlot, ...drawing }: PlanMapProps) 
         </button>
         <div className="compass" title="The arrow points north">
           <svg viewBox="-20 -20 40 40" width="40" height="40" aria-label="North arrow">
-            <g transform={`rotate(${-orientation.up})`}>
-              <path d="M0-5 L7 15 L0 11 L-7 15Z" fill="#f97316" />
-              <text y="-7" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1c1917" transform={`rotate(${orientation.up} 0 -11)`}>
-                N
-              </text>
-            </g>
+            <path d="M0-5 L7 15 L0 11 L-7 15Z" fill="#f97316" />
+            <text y="-7" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1c1917">
+              N
+            </text>
           </svg>
         </div>
       </div>

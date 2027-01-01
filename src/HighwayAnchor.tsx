@@ -1,5 +1,3 @@
-import type { Orientation } from "./planLayout";
-
 /** Interstate shield with its number. */
 const Shield = () => (
   <svg className="shield" viewBox="0 0 40 40" role="img" aria-label="Interstate 35">
@@ -15,33 +13,23 @@ const Shield = () => (
  * Which way I-35 is, and which way along it is north and south. It's some 0.4 mile from the
  * section, far off the drawing, so it's a marker at the edge of the screen, not to scale.
  */
-export default function HighwayAnchor({ orientation: { highway, up } }: { orientation: Orientation }) {
-  if (highway === "corner") {
-    const arrow = 280 - up; // I-35's bearing from here, as seen on screen
-    return (
-      <div className="highway corner">
-        <Shield />
-        <span>I-35, 0.4 mile</span>
-        <b style={{ transform: `rotate(${arrow}deg)` }}>↑</b>
-      </div>
-    );
-  }
-  const southUp = up === 180;
-  const end = (south: boolean, top: boolean) => (
-    <span className="end">
-      {top && <b>↑</b>}
-      <span>
-        {south ? "South" : "North"} <i>{south ? "to Austin" : "to Round Rock"}</i>
-      </span>
-      {!top && <b>↓</b>}
-    </span>
-  );
+export default function HighwayAnchor() {
   return (
-    <div className={`highway side ${highway}`}>
-      {end(southUp, true)}
+    <div className="highway">
+      <span className="end">
+        <b>↑</b>
+        <span>
+          North <i>to Round Rock</i>
+        </span>
+      </span>
       <Shield />
-      <span className="far">0.4 mile {highway === "right" ? "→" : "←"}</span>
-      {end(!southUp, false)}
+      <span className="far">0.4 mile ←</span>
+      <span className="end">
+        <span>
+          South <i>to Austin</i>
+        </span>
+        <b>↓</b>
+      </span>
     </div>
   );
 }

@@ -15,8 +15,8 @@ Section center: `30.43730366645736, -97.66220675345387`.
 
 ```
 Vite + React + TypeScript (static build)
-├── Leaflet via react-leaflet         — map shell
-│   └── Esri World Imagery tiles      — satellite base layer
+├── PlanMap (SVG, north up)           — visitor map: plan drawing or 2021 aerial photo
+├── Leaflet + Esri World Imagery      — /editor only
 ├── data/plots.geojson                — plot polygons + status/person properties
 ├── data/section.geojson              — IABA section boundary
 ├── #/plot/<id> hash routes           — shareable per-plot pages on a static host

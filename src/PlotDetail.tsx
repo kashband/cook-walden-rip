@@ -88,9 +88,7 @@ export default function PlotDetail({ plot, onClose, left, right }: PlotDetailPro
       )}
 
       <p className="disclaimer">
-        {import.meta.env.VITE_PREVIEW
-          ? "Preview: every name and date here is made up."
-          : "Demo — statuses, owners, and burial records come from IABA\u2019s internal records (2026); positions are approximate."}
+        Demo — statuses, owners, and burial records come from IABA&rsquo;s internal records (2026); positions are approximate.
       </p>
     </aside>
   );
