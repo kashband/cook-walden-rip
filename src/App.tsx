@@ -1,13 +1,16 @@
 import { useHashRoute } from "./useHashRoute";
 import VisitorMap from "./VisitorMap";
 import EditorPage from "./EditorPage";
+import AdminPage from "./AdminPage";
 import "leaflet/dist/leaflet.css";
 
 export default function App() {
   const route = useHashRoute();
   const isEditor = route.startsWith("/editor");
-  const plotId = route.startsWith("/plot/")
-    ? decodeURIComponent(route.slice("/plot/".length))
+  const isAdmin = route === "/admin" || route.startsWith("/admin/");
+  const plotPrefix = isAdmin ? "/admin/plot/" : "/plot/";
+  const plotId = route.startsWith(plotPrefix)
+    ? decodeURIComponent(route.slice(plotPrefix.length))
     : undefined;
 
   return (
@@ -21,7 +24,13 @@ export default function App() {
           </a>
         )}
       </header>
-      {isEditor ? <EditorPage /> : <VisitorMap selectedId={plotId} />}
+      {isEditor ? (
+        <EditorPage />
+      ) : isAdmin ? (
+        <AdminPage selectedId={plotId} />
+      ) : (
+        <VisitorMap selectedId={plotId} />
+      )}
     </div>
   );
 }

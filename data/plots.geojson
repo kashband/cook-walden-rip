@@ -1192,11 +1192,7 @@
     "lot": 4,
     "space": "A2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "YUSUFALI, Mohamedraza",
-     "burial": "2004-03-24"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1270,11 +1266,7 @@
     "lot": 4,
     "space": "A4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "VAFAEE, Hossein",
-     "burial": "2004-02-04"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1311,11 +1303,7 @@
     "lot": 4,
     "space": "B1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "VAFAEE, Abdolreza",
-     "burial": "2016-06-16"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1389,8 +1377,7 @@
     "lot": 4,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YUSUFALI, Hasnain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1427,8 +1414,7 @@
     "lot": 4,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YUSUFALI, Hasnain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1465,11 +1451,7 @@
     "lot": 4,
     "space": "C4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "DEWJI, Mansura",
-     "burial": "2009-08-25"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1506,11 +1488,7 @@
     "lot": 4,
     "space": "D1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "SANAEE, Zeinab",
-     "burial": "2016-09-26"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1547,8 +1525,7 @@
     "lot": 5,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "MERALI, Taha"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1585,8 +1562,7 @@
     "lot": 5,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "MERALI, Taha"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1771,8 +1747,7 @@
     "lot": 5,
     "space": "B3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "DEWJI, Bashir"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1809,11 +1784,7 @@
     "lot": 5,
     "space": "B4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "DEWJI, Alizain",
-     "burial": "2002-08-12"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -1850,8 +1821,7 @@
     "lot": 5,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "JUMA, Kumeil"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -2110,11 +2080,7 @@
     "lot": 6,
     "space": "C3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "SHAFIGHI, Zeenat",
-     "burial": "2006-03-11"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -2151,11 +2117,7 @@
     "lot": 6,
     "space": "C4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "SHAFIGHI, Mohamed",
-     "burial": "2007-04-05"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -2192,8 +2154,7 @@
     "lot": 6,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BANDALI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -2230,8 +2191,7 @@
     "lot": 6,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BANDALI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3082,8 +3042,7 @@
     "lot": 8,
     "space": "B1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHERAZE, Mohamed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3305,8 +3264,7 @@
     "lot": 9,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YUSUFALI, Jabir"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3343,8 +3301,7 @@
     "lot": 9,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YUSUFALI, Munaver"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3381,8 +3338,7 @@
     "lot": 9,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YUSUFALI, Munaver"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3900,8 +3856,7 @@
     "lot": 10,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AZIZ, Nazim"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3938,8 +3893,7 @@
     "lot": 10,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AZIZ, Nazim"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -3976,8 +3930,7 @@
     "lot": 10,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "DAVOUDIH, Maryam"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4014,8 +3967,7 @@
     "lot": 10,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "DAVOUDIH, Maryam"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4052,8 +4004,7 @@
     "lot": 10,
     "space": "B1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AGHILI, Reza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4090,8 +4041,7 @@
     "lot": 10,
     "space": "B2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AGHILI, Reza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4128,8 +4078,7 @@
     "lot": 10,
     "space": "B3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AGHILI, Reza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4166,8 +4115,7 @@
     "lot": 10,
     "space": "B4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YUSUFALI, Jabir"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4426,8 +4374,7 @@
     "lot": 10,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "DAFTARIAN, Mehdi"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4464,8 +4411,7 @@
     "lot": 10,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AKHTAR, Ali"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4650,8 +4596,7 @@
     "lot": 12,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4688,8 +4633,7 @@
     "lot": 12,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4726,8 +4670,7 @@
     "lot": 12,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4764,8 +4707,7 @@
     "lot": 12,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4950,8 +4892,7 @@
     "lot": 12,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -4988,8 +4929,7 @@
     "lot": 12,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -5026,8 +4966,7 @@
     "lot": 12,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -5064,8 +5003,7 @@
     "lot": 12,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PLEUTHNER, Asad"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -5250,8 +5188,7 @@
     "lot": 13,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KAZMI, Iffat"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -5288,11 +5225,7 @@
     "lot": 13,
     "space": "A2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "RAZVI, Zakaria Begum",
-     "burial": "2017-08-14"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -5440,11 +5373,7 @@
     "lot": 13,
     "space": "C1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "RAZVI, Javed",
-     "burial": "2017-07-24"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -5481,11 +5410,7 @@
     "lot": 13,
     "space": "C2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "KAZMI, Mehbub",
-     "burial": "2018-06-03"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6225,8 +6150,7 @@
     "lot": 15,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6263,8 +6187,7 @@
     "lot": 15,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6301,8 +6224,7 @@
     "lot": 15,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6339,11 +6261,7 @@
     "lot": 15,
     "space": "A4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "RIZVI, Syed Iqbal Hussein",
-     "burial": "2025-10-28"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6380,11 +6298,7 @@
     "lot": 15,
     "space": "B1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "HUSSEIN, Hussein Karim",
-     "burial": "2020-06-28"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6421,11 +6335,7 @@
     "lot": 15,
     "space": "B2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "BARZEGARFAR, Masoomeh",
-     "burial": "2025-07-10"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6462,8 +6372,7 @@
     "lot": 15,
     "space": "B3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AKHTAR, Syed Hasan"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6500,8 +6409,7 @@
     "lot": 15,
     "space": "B4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AKHTAR, Syed Hasan"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6538,8 +6446,7 @@
     "lot": 15,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6576,8 +6483,7 @@
     "lot": 15,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6614,8 +6520,7 @@
     "lot": 15,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6652,8 +6557,7 @@
     "lot": 15,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6690,8 +6594,7 @@
     "lot": 15,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6728,8 +6631,7 @@
     "lot": 15,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "FARAJI, Hassan"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6766,8 +6668,7 @@
     "lot": 15,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AKHTAR, Syed Hasan"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6804,8 +6705,7 @@
     "lot": 15,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AKHTAR, Syed Hasan"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6842,8 +6742,7 @@
     "lot": 16,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6880,8 +6779,7 @@
     "lot": 16,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6918,8 +6816,7 @@
     "lot": 16,
     "space": "B1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6956,8 +6853,7 @@
     "lot": 16,
     "space": "B2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -6994,8 +6890,7 @@
     "lot": 16,
     "space": "B3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7032,8 +6927,7 @@
     "lot": 16,
     "space": "B4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7070,8 +6964,7 @@
     "lot": 16,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7108,8 +7001,7 @@
     "lot": 16,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7146,8 +7038,7 @@
     "lot": 16,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7184,8 +7075,7 @@
     "lot": 16,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7222,8 +7112,7 @@
     "lot": 16,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7260,8 +7149,7 @@
     "lot": 16,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7298,8 +7186,7 @@
     "lot": 16,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -7336,8 +7223,7 @@
     "lot": 16,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KHATAW, Mohsin"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -8151,11 +8037,7 @@
     "lot": 18,
     "space": "C1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "MOADDEB, Javad",
-     "burial": "2016-02-05"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -8192,11 +8074,7 @@
     "lot": 18,
     "space": "C2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "ASKARIAN, Nahid",
-     "burial": "2019-10-18"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -8307,11 +8185,7 @@
     "lot": 18,
     "space": "D1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "HELFOROUSH, Mohammad Ali",
-     "burial": "2012-01-15"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -9532,11 +9406,7 @@
     "lot": 21,
     "space": "A1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "QASIM, Yasmin",
-     "burial": "2012-07-25"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -10091,11 +9961,7 @@
     "lot": 21,
     "space": "D4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "LALPOUSH, Saeed",
-     "burial": "2008-07-04"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -10798,11 +10664,7 @@
     "lot": 23,
     "space": "A3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "JABER, Majid",
-     "burial": "2012-03-08"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -10913,11 +10775,7 @@
     "lot": 24,
     "space": "A1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "KAZMI, Saeed",
-     "burial": "2025-01-04"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -10954,8 +10812,7 @@
     "lot": 24,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KAZMI, Saeed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -10992,11 +10849,7 @@
     "lot": 24,
     "space": "A3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "RAZA, Amna",
-     "burial": "2009-05-05"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11218,8 +11071,7 @@
     "lot": 24,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "HASSAN, Syed Mujahid"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11256,8 +11108,7 @@
     "lot": 24,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "HASSAN, Syed Mujahid"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11294,8 +11145,7 @@
     "lot": 24,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "RIZVI, Alley Raza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11332,8 +11182,7 @@
     "lot": 24,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BARATI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11370,8 +11219,7 @@
     "lot": 24,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YASSINE, Abdullah"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11408,8 +11256,7 @@
     "lot": 24,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "YASSINE, Abdullah"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11446,8 +11293,7 @@
     "lot": 24,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AWADAH, Faisal"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11484,8 +11330,7 @@
     "lot": 24,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "AWADAH, Faisal"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11707,8 +11552,7 @@
     "lot": 25,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "ABBAS, Mohamed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11745,8 +11589,7 @@
     "lot": 25,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "ABBAS, Mohamed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11783,8 +11626,7 @@
     "lot": 25,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "HAIDER, Mumnoon"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11821,8 +11663,7 @@
     "lot": 25,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "HAIDER, Mumnoon"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11859,8 +11700,7 @@
     "lot": 25,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHERIFF, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11897,8 +11737,7 @@
     "lot": 25,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHERIFF, Aliraza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11935,8 +11774,7 @@
     "lot": 25,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "HEMANI, Alireza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -11973,8 +11811,7 @@
     "lot": 25,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHIRAZEE, Farhaneh"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -12603,8 +12440,7 @@
     "lot": 27,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PANJU, Shiraz"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -12641,8 +12477,7 @@
     "lot": 27,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PANJU, Shiraz"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -12975,8 +12810,7 @@
     "lot": 27,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KAZMI, Zain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13013,8 +12847,7 @@
     "lot": 27,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "KAZMI, Zain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13199,8 +13032,7 @@
     "lot": 28,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BASRAVI, Navaz"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13237,8 +13069,7 @@
     "lot": 28,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BASRAVI, Navaz"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13275,8 +13106,7 @@
     "lot": 28,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BASRAVI, Navaz"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13313,8 +13143,7 @@
     "lot": 28,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BASRAVI, Navaz"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13351,8 +13180,7 @@
     "lot": 28,
     "space": "B1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "MUJTABA, Hasnain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13389,8 +13217,7 @@
     "lot": 28,
     "space": "B2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "MUJTABA, Hasnain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13427,8 +13254,7 @@
     "lot": 28,
     "space": "B3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SYED, Husnain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13465,8 +13291,7 @@
     "lot": 28,
     "space": "B4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SYED, Husnain"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13503,8 +13328,7 @@
     "lot": 28,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "IABA -> BAHRAMI"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13541,8 +13365,7 @@
     "lot": 28,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "IABA -> BAHRAMI"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13579,11 +13402,7 @@
     "lot": 28,
     "space": "C3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "BAHRAMI, Sultan Ali",
-     "burial": "2025-07-03"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13620,8 +13439,7 @@
     "lot": 28,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "IABA -> BAHRAMI"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13658,8 +13476,7 @@
     "lot": 28,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "JANMOHAMED, Aarif"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13696,8 +13513,7 @@
     "lot": 28,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "JANMOHAMED, Aarif"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13734,8 +13550,7 @@
     "lot": 28,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "JANMOHAMED, Raza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13772,8 +13587,7 @@
     "lot": 28,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "JANMOHAMED, Raza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13810,8 +13624,7 @@
     "lot": 29,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PERVAIZ, Syed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13848,8 +13661,7 @@
     "lot": 29,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PERVAIZ, Syed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13886,8 +13698,7 @@
     "lot": 29,
     "space": "B1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "PERVAIZ, Syed"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13924,11 +13735,7 @@
     "lot": 29,
     "space": "B2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "DAWOODALY, Mohamedali",
-     "burial": "2023-07-09"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -13965,8 +13772,7 @@
     "lot": 29,
     "space": "B3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "DAWOODALI, Fauzia"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14003,11 +13809,7 @@
     "lot": 29,
     "space": "B4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "BANO, Nargis",
-     "burial": "2023-06-22"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14044,11 +13846,7 @@
     "lot": 29,
     "space": "C1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "QURBAN, Zubeida",
-     "burial": "2023-08-14"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14085,11 +13883,7 @@
     "lot": 29,
     "space": "C2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "KHATOON, Narjis",
-     "burial": "2019-03-30"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14126,8 +13920,7 @@
     "lot": 29,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SYED, Ashher"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14164,8 +13957,7 @@
     "lot": 29,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SYED, Ashher"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14202,8 +13994,7 @@
     "lot": 29,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "ZAIDI, Qamar"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14240,8 +14031,7 @@
     "lot": 29,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "ZAIDI, Qamar"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14278,8 +14068,7 @@
     "lot": 29,
     "space": "D3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHAH, Syed Ijlal"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14316,8 +14105,7 @@
     "lot": 29,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHAH, Syed Ijlal"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -14613,11 +14401,7 @@
     "lot": 30,
     "space": "B4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "KHUDADAD, Nadir",
-     "burial": "2018-11-10"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -15542,8 +15326,7 @@
     "lot": 32,
     "space": "A1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "ZAIDI, Murtuza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -15580,8 +15363,7 @@
     "lot": 32,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "ZAIDI, Murtuza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -15840,8 +15622,7 @@
     "lot": 32,
     "space": "C1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BANDALI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -15878,8 +15659,7 @@
     "lot": 32,
     "space": "C2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BANDALI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -15916,8 +15696,7 @@
     "lot": 32,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BANDALI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -15954,8 +15733,7 @@
     "lot": 32,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BANDALI, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -16584,11 +16362,7 @@
     "lot": 33,
     "space": "D2",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "KARIM, Hayat",
-     "burial": "2024-03-10"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -16736,8 +16510,7 @@
     "lot": 34,
     "space": "A2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "POURGHORAISHI, Martha"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -16774,8 +16547,7 @@
     "lot": 34,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BHIMJI, Murtaza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -16812,8 +16584,7 @@
     "lot": 34,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "BHIMJI, Murtaza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -17812,11 +17583,7 @@
     "lot": 35,
     "space": "D3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "SHIRAZEE, Farooq",
-     "burial": "2018-01-05"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -17853,8 +17620,7 @@
     "lot": 35,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHIRAZEE, Razia"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -18557,8 +18323,7 @@
     "lot": 47,
     "space": "A3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "TABATABAI, Kasim"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -18595,8 +18360,7 @@
     "lot": 47,
     "space": "A4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "TABATABAI, Kasim"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -19077,11 +18841,7 @@
     "lot": 48,
     "space": "A1",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "SHARAFUDDIN, Essam",
-     "burial": "2020-05-10"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -19451,8 +19211,7 @@
     "lot": 48,
     "space": "C3",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SHARAFUDDIN, Essam"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -19526,8 +19285,7 @@
     "lot": 48,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SAGHAFI, Reza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -19564,8 +19322,7 @@
     "lot": 48,
     "space": "D2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SAGHAFI, Reza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -19602,11 +19359,7 @@
     "lot": 48,
     "space": "D3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "AKHAVIPOUR, Saeideh",
-     "burial": "2022-12-17"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -19643,8 +19396,7 @@
     "lot": 48,
     "space": "D4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SAGHAFI, Reza"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -20421,8 +20173,7 @@
     "lot": 50,
     "space": "B1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SANJAR, Fatemeh"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -20459,8 +20210,7 @@
     "lot": 50,
     "space": "B2",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SANJAR, Fatemeh"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -21866,11 +21616,7 @@
     "lot": 52,
     "space": "C4",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "SALMAN, Kadhim Dr.",
-     "burial": "2021-10-03"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -21907,8 +21653,7 @@
     "lot": 52,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "SALMAN, Jennan"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -24202,11 +23947,7 @@
     "lot": 56,
     "space": "C3",
     "status": "occupied",
-    "color": "darkblue",
-    "person": {
-     "name": "IBRAHIM, Ali",
-     "burial": "2022-12-13"
-    }
+    "color": "darkblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -24243,8 +23984,7 @@
     "lot": 56,
     "space": "C4",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "IBRAHIM, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -24281,8 +24021,7 @@
     "lot": 56,
     "space": "D1",
     "status": "vacant",
-    "color": "lightblue",
-    "owner": "IBRAHIM, Abbas"
+    "color": "lightblue"
    },
    "geometry": {
     "type": "Polygon",
@@ -25096,11 +24835,7 @@
     "lot": 59,
     "space": "D4",
     "status": "buried",
-    "color": "red",
-    "person": {
-     "name": "MOHAMMADI, Mahmoud",
-     "burial": "2025-10-09"
-    }
+    "color": "red"
    },
    "geometry": {
     "type": "Polygon",

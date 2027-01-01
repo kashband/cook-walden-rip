@@ -1,6 +1,7 @@
 import { IABA_CONTACT_EMAIL } from "./config";
 import { DIAGRAM_COLORS, STATUS_COLORS, STATUS_LABELS } from "./layout";
 import type { Plot } from "./plots";
+import { usePlots } from "./PlotsContext";
 
 /** Visitor-facing explanation per status (owner-confirmed, 2026-07-07/12). */
 const STATUS_COPY: Record<string, string> = {
@@ -21,6 +22,8 @@ function formatDate(iso: string): string {
 }
 
 export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () => void }) {
+  // Without the records server we only know statuses, not who is buried or owns a plot.
+  const offline = usePlots().source === "bundled";
   const mailto =
     `mailto:${IABA_CONTACT_EMAIL}` +
     `?subject=${encodeURIComponent(`Plot inquiry: ${plot.id}`)}` +
@@ -30,7 +33,7 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
     )}`;
 
   const copy =
-    plot.status === "buried" && !plot.person
+    plot.status === "buried" && !plot.person && !offline
       ? "A burial is present here. It is not in the IABA community's records."
       : STATUS_COPY[plot.status] ?? "No details for this space yet.";
 
@@ -51,6 +54,10 @@ export default function PlotDetail({ plot, onClose }: { plot: Plot; onClose: () 
         {STATUS_LABELS[plot.status] ?? plot.status}
       </div>
       <p className="plot-copy">{copy}</p>
+
+      {offline && (plot.status === "buried" || plot.status === "occupied" || plot.status === "vacant") && (
+        <p className="plot-copy">Names aren&rsquo;t available right now. Please try again later.</p>
+      )}
 
       {plot.person && (
         <div className="person">
