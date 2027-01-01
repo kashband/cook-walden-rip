@@ -1,6 +1,8 @@
 /**
  * Placement of the digitized IABA layout (data/reference/layout-spaces.json)
- * onto the ground with a single transform: anchor + rotation + px→m scale.
+ * onto the ground with a single transform: anchor + rotation + px→m scale, plus the
+ * real width of the two aisles the diagram doesn't draw to scale.
+ * scripts/placement.py does the same maths; keep them in step.
  *
  * Meter offsets use the same flat-earth approximation as before — accurate to
  * sub-centimeter at the ~200 m scale of the section.
@@ -42,20 +44,36 @@ const CY = (bounds.y0 + bounds.y1) / 2;
 export interface PlacementParams {
   /** Ground position of the layout's pixel center. */
   anchor: { lat: number; lng: number };
-  /** Clockwise rotation of the diagram, degrees (owner: ~120°). */
+  /** Clockwise rotation of the diagram, degrees. */
   rotationDeg: number;
   /** Real-world size of one space (one 70×103 px cell). */
   spaceWidthM: number;
   spaceDepthM: number;
+  /** Added to the walkway above lots 27–36, beyond its drawn width. */
+  crossWalkAdjustM: number;
+  /** Added to the narrow gap left of lots 47–62, beyond its drawn width. */
+  sideGapAdjustM: number;
+  /** Width of one space in lots 47–62, which are laid out a little wider. */
+  sideSpaceWidthM: number;
 }
 
-/** Owner-calibrated placement (2026-07-07) — matches data/plots.geojson metadata. */
+/**
+ * Fitted to the grave markers in the 2021 and 2022 aerial photos (2027-01-01; see
+ * scripts/place_plots.py) — matches data/plots.geojson metadata.
+ */
 export const DEFAULT_PLACEMENT: PlacementParams = {
-  anchor: { lat: 30.437268657968733, lng: -97.66220355069068 },
-  rotationDeg: 137,
-  spaceWidthM: 1.0,
-  spaceDepthM: 3.0,
+  anchor: { lat: 30.43727471, lng: -97.6621892 },
+  rotationDeg: 134.91,
+  spaceWidthM: 1.012,
+  spaceDepthM: 2.72,
+  crossWalkAdjustM: -0.4,
+  sideGapAdjustM: -0.46,
+  sideSpaceWidthM: 1.075,
 };
+
+/** Diagram px inside the walkway above lots 27–36, and where lots 47–62 begin. */
+const CROSS_WALK_Y = 1830;
+const SIDE_X = 3242;
 
 const M_PER_DEG_LAT = 111_320;
 
@@ -64,20 +82,34 @@ export interface PlacedSpace extends Omit<LayoutSpace, "rect_px"> {
   corners: [number, number][];
 }
 
+/** Diagram px → metres right of / below the anchor, before rotation. */
+export function toLocal(px: number, py: number, p: PlacementParams = DEFAULT_PLACEMENT): [number, number] {
+  let x = ((Math.min(px, SIDE_X) - CX) / CELL_PX_W) * p.spaceWidthM;
+  if (px >= SIDE_X - 1) x += p.sideGapAdjustM + ((px - SIDE_X) / CELL_PX_W) * p.sideSpaceWidthM;
+  let y = ((py - CY) / CELL_PX_H) * p.spaceDepthM;
+  if (py > CROSS_WALK_Y) y += p.crossWalkAdjustM;
+  return [x, y];
+}
+
+/** [lng, lat] → metres in the same upright frame as toLocal(). */
+export function groundToLocal([lng, lat]: [number, number], p: PlacementParams = DEFAULT_PLACEMENT): [number, number] {
+  const theta = (p.rotationDeg * Math.PI) / 180, cos = Math.cos(theta), sin = Math.sin(theta);
+  const e = (lng - p.anchor.lng) * M_PER_DEG_LAT * Math.cos((p.anchor.lat * Math.PI) / 180);
+  const n = (lat - p.anchor.lat) * M_PER_DEG_LAT;
+  return [e * cos - n * sin, -e * sin - n * cos];
+}
+
 export function placeLayout(params: PlacementParams): PlacedSpace[] {
-  const { anchor, rotationDeg, spaceWidthM, spaceDepthM } = params;
-  const sx = spaceWidthM / CELL_PX_W;
-  const sy = spaceDepthM / CELL_PX_H;
+  const { anchor, rotationDeg } = params;
   const theta = (rotationDeg * Math.PI) / 180;
   const cos = Math.cos(theta);
   const sin = Math.sin(theta);
   const mPerDegLng = M_PER_DEG_LAT * Math.cos((anchor.lat * Math.PI) / 180);
 
   const toLatLng = (px: number, py: number): [number, number] => {
-    const e0 = (px - CX) * sx;
-    const n0 = -(py - CY) * sy; // diagram y grows downward
-    const e = e0 * cos + n0 * sin;
-    const n = -e0 * sin + n0 * cos;
+    const [x, y] = toLocal(px, py, params);
+    const e = x * cos - y * sin;
+    const n = -x * sin - y * cos;
     return [anchor.lat + n / M_PER_DEG_LAT, anchor.lng + e / mPerDegLng];
   };
 

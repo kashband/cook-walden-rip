@@ -32,7 +32,7 @@ import {
 } from "./layout";
 
 const section = JSON.parse(sectionRaw) as GeoJSON.FeatureCollection;
-const STORAGE_KEY = "cw-editor-placement";
+const STORAGE_KEY = "cw-editor-placement-v2";
 
 function loadParams(): PlacementParams {
   try {
@@ -112,7 +112,7 @@ export default function EditorPage() {
         <h2>Layout placement</h2>
         <p className="hint">
           The digitized IABA layout ({placed.length} spaces) is placed with one transform.
-          Align it against the 2019 detail layer, then export and commit as{" "}
+          Align it against the 2021 detail layer, then export and commit as{" "}
           <code>data/plots.geojson</code>.
         </p>
 
@@ -162,6 +162,9 @@ export default function EditorPage() {
           <h3>Scale</h3>
           {num("Space width (m)", params.spaceWidthM, (v) => set({ spaceWidthM: v }), 0.05)}
           {num("Space depth (m)", params.spaceDepthM, (v) => set({ spaceDepthM: v }), 0.05)}
+          {num("Lots 47–62 width (m)", params.sideSpaceWidthM, (v) => set({ sideSpaceWidthM: v }), 0.05)}
+          {num("Walkway adjust (m)", params.crossWalkAdjustM, (v) => set({ crossWalkAdjustM: v }), 0.05)}
+          {num("Narrow gap adjust (m)", params.sideGapAdjustM, (v) => set({ sideGapAdjustM: v }), 0.05)}
         </section>
 
         <section>
@@ -203,7 +206,7 @@ export default function EditorPage() {
           maxZoom={MAX_ZOOM}
         />
         <LayersControl position="topright">
-          <LayersControl.Overlay checked name="2019 6-inch detail (TxGIO)">
+          <LayersControl.Overlay checked name="2021 6-inch detail (TxGIO)">
             <ImageOverlay
               url={TXGIO_OVERLAY_URL}
               bounds={TXGIO_OVERLAY_BOUNDS}

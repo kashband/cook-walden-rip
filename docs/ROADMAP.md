@@ -19,7 +19,8 @@ GeoJSON export. (Parametric generation was made obsolete by M2.5.)
 
 **Done (2026-07-07):** owner aligned the layout on the map (rotation 137° CW,
 1.0 m × 3.0 m spaces) and exported `data/plots.geojson` (671 plots); transform params
-kept in the file's metadata. Editor defaults now match the calibration.
+kept in the file's metadata. Refit 2027-01-01 to the 2021/2022 aerial photos by
+`scripts/place_plots.py`; editor defaults match it.
 
 ## ☑ M2.5 — Digitize the layout diagram (2026-07-05)
 

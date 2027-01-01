@@ -7,6 +7,7 @@ import {
   LANDMARK_LABELS,
   LOT_RECTS,
   NORTH_ROTATION,
+  PHONE_START,
   PLAN_BOUNDS,
   ROADS,
   SPACE_RECTS,
@@ -49,9 +50,6 @@ const MAX_SCALE = 72 / GRAVE_W;
 const MIN_PICKED_PX = 16;
 /** Lot numbers / space ids appear from this grave width. */
 const LABELS_PX = 44;
-const ROAD_W = 150;
-/** First view on a tall phone: the west block, where most IABA spaces are. */
-const PHONE_START: Rect = { x: 300, y: 500, w: 2400, h: 1850 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -71,17 +69,17 @@ const PlanDrawing = memo(function PlanDrawing({
         <rect key={i} className="walkway" x={r.x} y={r.y} width={r.w} height={r.h} rx={20} />
       ))}
       {ROADS.map((r, i) => (
-        <path key={`e${i}`} className="road-edge" d={smoothPath(r)} strokeWidth={ROAD_W * 1.15} />
+        <path key={`e${i}`} className="road-edge" d={smoothPath(r.line)} strokeWidth={r.width + 24} />
       ))}
       {ROADS.map((r, i) => (
-        <path key={`r${i}`} className="road" d={smoothPath(r)} strokeWidth={ROAD_W} />
+        <path key={`r${i}`} className="road" d={smoothPath(r.line)} strokeWidth={r.width} />
       ))}
       {HEDGES.map((h, i) => {
-        const d = `M${h.map((p) => p.join(",")).join("L")}`;
+        const d = `M${h.line.map((p) => p.join(",")).join("L")}`;
         return (
           <g key={i}>
-            <path className="hedge" d={d} strokeWidth={ROAD_W * 0.55} />
-            <path className="hedge-bush" d={d} strokeWidth={ROAD_W * 0.4} strokeDasharray={`0 ${ROAD_W * 0.6}`} />
+            <path className="hedge" d={d} strokeWidth={h.width} />
+            <path className="hedge-bush" d={d} strokeWidth={h.width * 0.7} strokeDasharray={`0 ${h.width * 1.1}`} />
           </g>
         );
       })}

@@ -20,7 +20,8 @@ one Hostinger shared plan (static build + a few PHP files), no paid services bey
   (A1–A4/B1–B4 over C1–C4/D1–D4, 8 wide × 2 deep), color-coded by status. **Digitized**
   to `data/reference/layout-spaces.json` (672 spaces, statuses + pixel geometry) by
   `scripts/digitize_layout.py`, then **placed on the ground by the owner** (2026-07-07:
-  rotation 137° CW, 1.0 m × 3.0 m spaces) → `data/plots.geojson`.
+  rotation 137° CW, 1.0 m × 3.0 m spaces) → `data/plots.geojson`;
+  refit to the aerial photos 2027-01-01, see "Placement" below.
 - **IABA records workbook in hand** (2026-07-12): `CW.xlsx` (kept OUT of the repo —
   internal doc; lives in the owner's Downloads). Sheets: `All` (159 member-owned
   spaces: owner, used flag, burial date, deceased), `Burials` (35 burials), plus the
@@ -116,14 +117,20 @@ and plain, only when zoomed in (`LOT_NUMBERS` in `src/config.ts`), and faded gra
 nothing (`FADED_TAPPABLE`). Scroll zoom is proportional and eased (`src/smoothZoom.ts`).
 The plan's view lives outside React so moving the map never rebuilds its shapes.
 
-Plan drawing (approved by owner 2026-12-23): the **default** visitor view is an upright,
-not-to-scale drawing of the official layout (`src/PlanMap.tsx`, geometry in
-`src/planLayout.ts`), with the **paved road and the hedges as orientation landmarks**.
-The road is traced from the 2019 photo into diagram pixels by
-`scripts/trace_landmarks.py` → `data/landmarks.json`; hedges are drawn along the layout
-gaps (bottom of lots 27–36, and the narrow gap between lots 01–22 and 47–58), which the
-owner still has to confirm on the ground. "Aerial photo" (the Leaflet map) is the second
-view; the choice is remembered per browser. Colours come only from `src/groups.ts`.
+Plan drawing (approved by owner 2026-12-23): the **default** visitor view is an upright
+drawing of the official layout (`src/PlanMap.tsx`, geometry in `src/planLayout.ts`), with the
+**paved road and the hedges as orientation landmarks**. "Aerial photo" (the Leaflet map) is the
+second view; the choice is remembered per browser. Colours come only from `src/groups.ts`.
+
+Placement (refit 2027-01-01, at the owner's request): the graves are fitted to the markers
+visible in the public 2021 and 2022 aerial photos, not hand-sized: 134.9° CW, 1.01 m × 2.72 m
+spaces (lots 47–62 are 1.075 m wide). Parameters live in `scripts/place_plots.py` →
+`data/plots.geojson`, mirrored in `src/layout.ts` (`place_plots.py --check` compares them).
+The plan is **to scale** and uses the same placement, so plan and photo always agree.
+Road and hedges are traced from the 2021 photo by `scripts/trace_landmarks.py` →
+`data/landmarks.json` (lng/lat). The hedge's south-west arm was replanted around 2020: it now
+runs **outside lots 47–61**, not in the narrow gap beside lots 48–58 (a few trees remain there,
+the layout's green cells); the bottom arm has an opening near lots 27/32.
 
 Privacy scope (owner-approved 2026-07-12): deceased names + burial dates are public;
 owner names are public on vacant plots only. The workbook's Notes column (Deeded/AB/
