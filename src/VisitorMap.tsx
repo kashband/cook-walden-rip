@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import L from "leaflet";
 import {
   MapContainer,
@@ -28,6 +28,20 @@ import PlotDetail from "./PlotDetail";
 import LotPanel from "./LotPanel";
 import Directory from "./Directory";
 import SearchBox from "./SearchBox";
+import PlanMap, { type PlanCellStyle } from "./PlanMap";
+
+export type MapView = "plan" | "aerial";
+const VIEW_KEY = "iaba-map-view";
+
+function savedView(): MapView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "aerial" ? "aerial" : "plan";
+  } catch {
+    return "plan";
+  }
+}
+
+const DARK_FILLS = new Set(["red", "darkblue", "darkgray"]);
 
 /** Below this zoom a single space (1 m × 3 m) is too small to tap; visitors pick a lot instead. */
 const SPACE_ZOOM = 21;
@@ -71,9 +85,12 @@ function lotIcon(lot: Lot, selected: boolean) {
 function Legend({
   detailed,
   setDetailed,
+  landmarks,
 }: {
   detailed: boolean;
   setDetailed: (v: boolean) => void;
+  /** Also explain the road and hedge (plan drawing). */
+  landmarks: boolean;
 }) {
   const { plots, counts: statusCounts } = usePlots();
   const [open, setOpen] = useState(() => window.innerWidth > 700);
@@ -106,6 +123,18 @@ function Legend({
                   </span>
                 </div>
               ))}
+          {landmarks && (
+            <>
+              <div className="legend-row">
+                <span className="swatch lm-road" />
+                <span>Paved road</span>
+              </div>
+              <div className="legend-row">
+                <span className="swatch lm-hedge" />
+                <span>Hedge (bushes)</span>
+              </div>
+            </>
+          )}
           <label className="legend-detail">
             <input
               type="checkbox"
@@ -163,7 +192,37 @@ export default function VisitorMap({
 
   const [zoom, setZoom] = useState(19);
   const [detailed, setDetailed] = useState(defaultDetailed);
-  const lotMode = lotHref !== undefined && zoom < SPACE_ZOOM;
+  const [view, setViewState] = useState<MapView>(savedView);
+  const setView = (v: MapView) => {
+    setViewState(v);
+    try {
+      localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      /* private mode: the choice just isn't remembered */
+    }
+  };
+  const [planLotMode, setPlanLotMode] = useState(true);
+  const lotMode =
+    lotHref !== undefined && (view === "plan" ? planLotMode : zoom < SPACE_ZOOM);
+
+  const planStyle = useCallback(
+    (p: Plot): PlanCellStyle => {
+      if (detailed) {
+        const c = STATUS_COLORS[p.status];
+        return { fill: DIAGRAM_COLORS[c] ?? "#ffffff", faint: false, dark: DARK_FILLS.has(c) };
+      }
+      const g = groupOf(p);
+      return { fill: GROUP_FILL[g], faint: g === "other", dark: g === "burial" };
+    },
+    [detailed],
+  );
+  const planTitle = useCallback(
+    (p: Plot) =>
+      `${p.person?.name ?? `Space ${p.id}`} · ${
+        detailed ? STATUS_LABELS[p.status] ?? p.status : GROUP_LABELS[groupOf(p)]
+      }`,
+    [detailed],
+  );
 
   const go = (hash: string) => {
     window.location.hash = hash;
@@ -173,6 +232,20 @@ export default function VisitorMap({
   return (
     <div className="viewer">
       <div className="map-wrap">
+        {view === "plan" ? (
+          <PlanMap
+            plots={plots}
+            lots={lots}
+            styleFor={planStyle}
+            titleFor={planTitle}
+            selectedId={selectedId}
+            activeLot={activeLot}
+            focus={{ plot: selected, lot }}
+            onPlot={(id) => go(`${plotHref}${encodeURIComponent(id)}`)}
+            onLot={lotHref !== undefined ? (n) => go(`${lotHref}${n}`) : undefined}
+            onLotModeChange={setPlanLotMode}
+          />
+        ) : (
         <MapContainer
           className="map"
           bounds={initialBounds}
@@ -257,8 +330,17 @@ export default function VisitorMap({
 
           <FlyTo plot={selected} lot={lot} />
         </MapContainer>
+        )}
 
-        <div className="map-top">
+        <div className={`map-top${view === "plan" ? " plan-top" : ""}`}>
+          <div className="view-switch" role="group" aria-label="Map style">
+            <button aria-pressed={view === "plan"} onClick={() => setView("plan")}>
+              Plan
+            </button>
+            <button aria-pressed={view === "aerial"} onClick={() => setView("aerial")}>
+              Aerial photo
+            </button>
+          </div>
           <SearchBox plotHref={plotHref} />
           {lotHref !== undefined && (
             <button className="names-btn" onClick={() => go("#/names")}>
@@ -271,7 +353,7 @@ export default function VisitorMap({
             {lotMode ? "Tap a lot number to see its spaces" : "Tap a space for details"}
           </div>
         )}
-        <Legend detailed={detailed} setDetailed={setDetailed} />
+        <Legend detailed={detailed} setDetailed={setDetailed} landmarks={view === "plan"} />
       </div>
 
       {selected && renderPanel(selected, close)}
